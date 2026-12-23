@@ -12,7 +12,7 @@ import {
 import { CAPABILITY_KEYS } from "../lib/capabilities";
 import { avg, capabilityLabels, marketLabel, markets, round1 } from "../lib/data";
 import { marketInsight } from "../lib/insights";
-import { CAPABILITY_COLORS, SYNGENTA_GREEN, YEAR_2025, regionColor } from "../lib/theme";
+import { CAPABILITY_COLORS, SYNGENTA_NAVY, YEAR_2025, regionColor } from "../lib/theme";
 import type { CapabilityKey, Market } from "../lib/types";
 import { MarketFlags } from "./MarketFlags";
 import { Card } from "./KpiCards";
@@ -52,7 +52,7 @@ export function MarketDetail({ market, onClose }: Props) {
       <div className="flex h-full w-full max-w-[60vw] min-w-[min(100%,520px)] flex-col overflow-hidden bg-white shadow-2xl sm:rounded-l-xl">
         <header
           className="flex shrink-0 items-start justify-between gap-4 px-5 py-4 text-white sm:px-7"
-          style={{ backgroundColor: SYNGENTA_GREEN }}
+          style={{ background: `linear-gradient(135deg, ${SYNGENTA_NAVY}, #002244)` }}
         >
           <div>
             <p className="text-xs uppercase tracking-wide text-white/80">Market detail</p>
@@ -112,11 +112,11 @@ export function MarketDetail({ market, onClose }: Props) {
           </Card>
 
           <Card>
-            <h3 className="text-base font-semibold text-slate-800">Digital share & workforce</h3>
-            <p className="mt-1 text-sm text-slate-600">Percentages only — no budget amounts. Paid media share of digital is 2026 self-report.</p>
+            <h3 className="text-base font-semibold text-slate-800">Paid media & workforce</h3>
+            <p className="mt-1 text-sm text-slate-600">
+              Paid media share of digital is 2026 self-report (percentage only). No budget or currency amounts are shown.
+            </p>
             <dl className="mt-3 grid grid-cols-2 gap-3 text-sm lg:grid-cols-3">
-              <Metric label="Digital share of A&P 2025" value={pct(market.digitalShareAp2025)} />
-              <Metric label="Digital share of A&P 2026" value={pct(market.digitalShareAp2026)} />
               <Metric label="Paid media share of digital 2026" value={pct(market.paidMediaShareDigital2026)} />
               <Metric label="Team time (FTE)" value={market.teamTimeFte?.toFixed(1) ?? "—"} />
               <Metric label="Digital marketing MaSE modules completed" value={String(market.maseModules ?? "—")} />

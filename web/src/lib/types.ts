@@ -43,8 +43,6 @@ export interface Market {
   capabilities2025: Record<CapabilityKey, number | null>;
   targets2027: Record<CapabilityKey, number | null>;
   globalMetrics: GlobalMetrics;
-  digitalShareAp2025: number | null;
-  digitalShareAp2026: number | null;
   paidMediaShareDigital2026: number | null;
   teamTimeFte: number | null;
   maseModules: number | null;

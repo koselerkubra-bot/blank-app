@@ -11,7 +11,7 @@ const COPY: Record<ViewId, { title: string; body: string }> = {
   },
   explore: {
     title: "Explore markets",
-    body: "Search and sort the full market list. Each row is one country plus business unit (CP or Seeds). Click a row to open the detail drawer with capability scores, Global Metrics, digital share percentages, MaSE, tools, and programme flags.",
+    body: "Search and sort the full market list. Each row is one country plus business unit (CP or Seeds). Click a row to open the detail drawer with capability scores, Global Metrics, paid media share of digital (where reported), MaSE, tools, and programme flags.",
   },
 };
 

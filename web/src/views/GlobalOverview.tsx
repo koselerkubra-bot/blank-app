@@ -111,10 +111,10 @@ export function GlobalOverview({ onSelectMarket }: { onSelectMarket: (m: Market)
     };
   });
 
-  const digitalData = regions()
+  const paidMediaByRegion = regions()
     .map((region) => {
       const slice = markets.filter((m) => m.region === region);
-      const share = avg(slice.map((m) => m.digitalShareAp2026));
+      const share = avg(slice.map((m) => m.paidMediaShareDigital2026));
       return {
         region,
         pct: share != null ? round1(share * 100) : null,
@@ -330,18 +330,21 @@ export function GlobalOverview({ onSelectMarket }: { onSelectMarket: (m: Market)
 
       <div className="grid gap-6 xl:grid-cols-2">
         <ChartCard
-          title="Digital share of A&P by region (2026, %)"
-          subtitle="Self-reported percentage only — no budget amounts. Shannon: treat as directional; global headline was about 22% in 2026 results."
+          title="Paid media share of digital by region (2026, %)"
+          subtitle="Self-reported share of digital spend allocated to paid media. Percentages only — no currency or budget amounts are shown in this dashboard."
           tall
         >
           <ResponsiveContainer width="100%" height="100%">
-            <LineChart data={digitalData} margin={{ bottom: 40 }}>
+            <LineChart data={paidMediaByRegion} margin={{ bottom: 40 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
               <XAxis dataKey="region" angle={-18} textAnchor="end" height={48} tick={{ fontSize: 10 }} />
-              <YAxis tickFormatter={(v) => `${v}%`} domain={[0, 50]} tick={{ fontSize: 11 }} />
+              <YAxis tickFormatter={(v) => `${v}%`} domain={[0, 100]} tick={{ fontSize: 11 }} />
               <Tooltip
-                formatter={(v) => [`${Number(v)}%`, "Digital share"]}
-                labelFormatter={(l) => `${l} — vs global avg ${round1((avg(markets.map((m) => m.digitalShareAp2026)) ?? 0) * 100)}%`}
+                formatter={(v) => [`${Number(v)}%`, "Paid media share of digital"]}
+                labelFormatter={(l) => {
+                  const g = round1((avg(markets.map((m) => m.paidMediaShareDigital2026)) ?? 0) * 100);
+                  return `${l} — global avg ${g}% where reported`;
+                }}
               />
               <Line type="monotone" dataKey="pct" stroke="#4338ca" strokeWidth={2} dot={{ r: 5 }} />
             </LineChart>

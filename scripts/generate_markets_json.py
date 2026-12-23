@@ -113,8 +113,6 @@ def main() -> int:
                     "marketingCloud": num(g(row, "GM Marketing Cloud capabilities")),
                     "listHealth": num(g(row, "GM List health & deliverability")),
                 },
-                "digitalShareAp2025": num(g(row, "Digital share of A&P 2025")),
-                "digitalShareAp2026": num(g(row, "Digital share of A&P 2026")),
                 "paidMediaShareDigital2026": num(g(row, "Paid media share of digital 2026")),
                 "teamTimeFte": num(g(row, "Team time (FTE)")),
                 "maseModules": num(g(row, "Digital marketing MaSE modules completed")),
@@ -133,7 +131,14 @@ def main() -> int:
     for row in ref_rows[1:]:
         if not row or not row[0]:
             continue
-        entry = {ref_headers[i]: row[i] for i in range(len(ref_headers)) if ref_headers[i]}
+        entry = {
+            ref_headers[i]: row[i]
+            for i in range(len(ref_headers))
+            if ref_headers[i] and "A&P" not in ref_headers[i]
+        }
+        for drop in list(entry.keys()):
+            if "A&P" in drop:
+                del entry[drop]
         reference.append(entry)
 
     payload = {

@@ -1,7 +1,8 @@
 import type { CapabilityKey } from "./types";
 
-/** Syngenta green — header / accent only */
-export const SYNGENTA_GREEN = "#005a38";
+/** Brand chrome */
+export const SYNGENTA_NAVY = "#003366";
+export const SYNGENTA_GREEN = "#009a44";
 
 export const REGION_COLORS: Record<string, string> = {
   Europe: "#2563eb",
