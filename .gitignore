@@ -167,3 +167,4 @@ cython_debug/
 
 !web/src/lib/
 !web/src/lib/**
+blank-app/
