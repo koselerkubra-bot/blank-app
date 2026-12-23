@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ChartCard } from "../components/ChartCard";
+import { BiWidget } from "../components/BiWidget";
 import { Card } from "../components/KpiCards";
 import { MarketFlags } from "../components/MarketFlags";
 import { marketLabel, markets } from "../lib/data";
@@ -26,8 +26,8 @@ export function ExploreMarkets({ onSelectMarket }: { onSelectMarket: (m: Market)
   const regionOpts = [...new Set(markets.map((m) => m.region))].sort();
 
   return (
-    <div className="space-y-6">
-      <Card>
+    <div className="grid grid-cols-12 gap-4 lg:gap-5">
+      <Card className="col-span-12">
         <h2 className="text-base font-semibold text-slate-800">Search and filter</h2>
         <p className="mt-1 text-sm text-slate-600">
           Narrow the list by text or region. Global rank sorts the table (#1 = highest 2026 overall among 63 markets).
@@ -61,13 +61,15 @@ export function ExploreMarkets({ onSelectMarket }: { onSelectMarket: (m: Market)
         </div>
       </Card>
 
-      <ChartCard
+      <BiWidget
+        className="col-span-12"
+        accentIndex={2}
         title="All markets — 2026 results"
-        subtitle={`${filtered.length} markets shown. Programme badges: LH magenta, EC green, DMS blue, LU orange. Click any row for full capability breakdown, Global Metrics, and notes.`}
-        chartClassName="h-auto"
+        subtitle={`${filtered.length} markets shown. Programme badges: LH magenta, EC green, DMS blue, LU orange. Click any row for full detail.`}
+        bodyClassName="h-auto"
       >
         <MarketsTable filtered={filtered} onSelectMarket={onSelectMarket} />
-      </ChartCard>
+      </BiWidget>
     </div>
   );
 }
