@@ -1,4 +1,4 @@
-import { capabilityLabels, marketLabel, markets } from "./data";
+import { avg, capabilityLabels, marketLabel, markets, round1 } from "./data";
 import type { CapabilityKey, Market } from "./types";
 import { CAPABILITY_KEYS } from "./capabilities";
 
@@ -47,17 +47,20 @@ export function marketInsight(m: Market): string {
   return line + ".";
 }
 
+function globalOverall2026(): number {
+  return round1(avg(markets.map((m) => m.score2026Exact)) ?? 0);
+}
+
 export function regionBarInsight(region: string, avgScore: number | null): string {
   const count = markets.filter((r) => r.region === region).length;
-  const globalAvg =
-    markets.reduce((s, x) => s + (x.score2026Exact ?? 0), 0) / markets.length;
+  const globalAvg = globalOverall2026();
   let t = `${region}: ${count} markets, average ${fmt(avgScore)} in 2026`;
   if (avgScore != null) {
     const delta = avgScore - globalAvg;
     const sign = delta >= 0 ? "+" : "";
     t += ` (${sign}${fmt(delta)} vs global ${fmt(globalAvg)})`;
   }
-  return t + ".";
+  return t + `\nGlobal average across 63 markets: ${fmt(globalAvg)}.`;
 }
 
 export function capabilityBarInsight(
