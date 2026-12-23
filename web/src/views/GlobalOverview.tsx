@@ -50,7 +50,13 @@ const TREND_LINES = [
   { key: "influencer" as CapabilityKey, color: "#e11d48", name: "Influencer" },
 ];
 
-export function GlobalOverview({ onSelectMarket }: { onSelectMarket: (m: Market) => void }) {
+export function GlobalOverview({
+  onSelectMarket,
+  onGoToRegion,
+}: {
+  onSelectMarket: (m: Market) => void;
+  onGoToRegion?: (region: string) => void;
+}) {
   const above20 = marketsAboveScore(2.0);
   const trend = globalMaturityTrend();
   const capTrend = capabilityTrendLines();
@@ -233,10 +239,10 @@ export function GlobalOverview({ onSelectMarket }: { onSelectMarket: (m: Market)
         className="col-span-12 lg:col-span-3"
         accentIndex={5}
         title="Regional score map"
-        subtitle="Bubble size reflects regional average 2026 overall (illustrative positions, not geographic)."
-        bodyClassName="h-72 md:h-80"
+        subtitle="Positions are regional centres on a world map; bubble size reflects the number of markets in scope. Hover for full name and average score; click a bubble to open By Region."
+        bodyClassName="min-h-[280px] h-72 md:h-80"
       >
-        <RegionalMapPanel />
+        <RegionalMapPanel onRegionClick={onGoToRegion} />
       </BiWidget>
 
       <BiWidget

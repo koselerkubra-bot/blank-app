@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Bar,
   BarChart,
@@ -32,9 +32,25 @@ import { heatmapCellInsight, marketInsight } from "../lib/insights";
 import { CAPABILITY_COLORS, YEAR_2025, regionColor } from "../lib/theme";
 import type { CapabilityKey, Market } from "../lib/types";
 
-export function ByRegion({ onSelectMarket }: { onSelectMarket: (m: Market) => void }) {
+export function ByRegion({
+  onSelectMarket,
+  initialRegion,
+  onInitialRegionConsumed,
+}: {
+  onSelectMarket: (m: Market) => void;
+  initialRegion?: string | null;
+  onInitialRegionConsumed?: () => void;
+}) {
   const [region, setRegion] = useState(regions()[0] ?? "");
   const [area, setArea] = useState<string>("");
+
+  useEffect(() => {
+    if (initialRegion && regions().includes(initialRegion)) {
+      setRegion(initialRegion);
+      setArea("");
+      onInitialRegionConsumed?.();
+    }
+  }, [initialRegion, onInitialRegionConsumed]);
 
   const slice = useMemo(() => {
     let s = markets.filter((m) => m.region === region);

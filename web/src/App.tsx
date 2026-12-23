@@ -9,11 +9,25 @@ import { GlobalOverview } from "./views/GlobalOverview";
 export default function App() {
   const [view, setView] = useState<ViewId>("global");
   const [selected, setSelected] = useState<Market | null>(null);
+  const [regionFocus, setRegionFocus] = useState<string | null>(null);
+
+  const goToRegion = (region: string) => {
+    setRegionFocus(region);
+    setView("region");
+  };
 
   return (
     <Layout view={view} onView={setView}>
-      {view === "global" && <GlobalOverview onSelectMarket={setSelected} />}
-      {view === "region" && <ByRegion onSelectMarket={setSelected} />}
+      {view === "global" && (
+        <GlobalOverview onSelectMarket={setSelected} onGoToRegion={goToRegion} />
+      )}
+      {view === "region" && (
+        <ByRegion
+          onSelectMarket={setSelected}
+          initialRegion={regionFocus}
+          onInitialRegionConsumed={() => setRegionFocus(null)}
+        />
+      )}
       {view === "explore" && <ExploreMarkets onSelectMarket={setSelected} />}
       {selected && <MarketDetail market={selected} onClose={() => setSelected(null)} />}
     </Layout>
