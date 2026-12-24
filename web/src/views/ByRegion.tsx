@@ -33,7 +33,7 @@ import {
 } from "../lib/data";
 import { TrendDelta } from "../components/TrendDelta";
 import { heatmapCellInsight, marketInsight } from "../lib/insights";
-import { CAPABILITY_COLORS, YEAR_2025, regionColor } from "../lib/theme";
+import { CAPABILITY_COLORS, YEAR_2025, YEAR_2026, regionColor } from "../lib/theme";
 import type { CapabilityKey, Market } from "../lib/types";
 
 export function ByRegion({
@@ -71,7 +71,6 @@ export function ByRegion({
     name: capabilityLabels[k].replace("Influencer Mkt & Partnership", "Infl.").slice(0, 16),
     y2025: round1(avg(slice.map((m) => m.capabilities2025[k])) ?? 0),
     y2026: round1(avg(slice.map((m) => m.capabilities2026[k])) ?? 0),
-    fill: CAPABILITY_COLORS[k],
   }));
 
   const radarData = CAPABILITY_KEYS.map((k) => ({
@@ -172,12 +171,8 @@ export function ByRegion({
             <YAxis domain={[0, 4]} tick={{ fontSize: 11 }} />
             <Tooltip />
             <Legend wrapperStyle={{ fontSize: 11 }} />
-            <Bar dataKey="y2025" name="2025" fill={YEAR_2025} />
-            <Bar dataKey="y2026" name="2026">
-              {capCompare.map((d) => (
-                <Cell key={d.key} fill={d.fill} />
-              ))}
-            </Bar>
+            <Bar dataKey="y2025" name="2025" fill={YEAR_2025} radius={[3, 3, 0, 0]} />
+            <Bar dataKey="y2026" name="2026" fill={YEAR_2026} radius={[3, 3, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </BiWidget>
