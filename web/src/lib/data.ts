@@ -34,6 +34,15 @@ export function marketsForRegion(region: string): Market[] {
   return marketsInReportingRegion(region, markets);
 }
 
+/** Geographic DMMM regions (India stays in AMEA). Use for cross-region KPIs such as “top region”. */
+export function geographicRegions(): string[] {
+  return [...new Set(markets.map((m) => m.region))].sort();
+}
+
+export function marketsForGeographicRegion(region: string): Market[] {
+  return markets.filter((m) => m.region === region);
+}
+
 export function avg(values: (number | null | undefined)[]): number | null {
   const nums = values.filter((v): v is number => v != null && !Number.isNaN(v));
   if (!nums.length) return null;

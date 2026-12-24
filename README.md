@@ -61,6 +61,8 @@ The app is **private** (GDM / owner sign-in only).
 
 Regional comparison charts treat **India** as its own reporting region (India CP). **AMEA** aggregates exclude India; other AMEA areas (ASIA, AME, Russia & Kazakhstan, etc.) stay in AMEA.
 
+The **Top region** KPI uses **geographic** regions (`Europe`, `AMEA`, `LATAM`, …) so a single-market slice does not outrank multi-market regions (e.g. Brazil ~2.8 avg vs India alone ~3.3).
+
 ## Flagship programme icons
 
 Official GDM flagship icons live under `web/public/flagship/` (sourced from the GDM flagship logos pack):

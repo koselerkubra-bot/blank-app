@@ -4,8 +4,8 @@ import {
   capabilityGlobalAverages,
   capabilityLabels,
   markets,
-  marketsForRegion,
-  regions,
+  geographicRegions,
+  marketsForGeographicRegion,
   round1,
 } from "../lib/data";
 import { globalKpis } from "../lib/data";
@@ -24,9 +24,10 @@ export function KpiTiles() {
       weakestKey = key;
     }
   }
-  const regional = regions().map((r) => ({
+  // Compare geographic regions only (India is one market inside AMEA; excluding India-as-slice avoids a misleading “top region”).
+  const regional = geographicRegions().map((r) => ({
     r,
-    a: round1(avg(marketsForRegion(r).map((m) => m.score2026Exact)) ?? 0),
+    a: round1(avg(marketsForGeographicRegion(r).map((m) => m.score2026Exact)) ?? 0),
   }));
   regional.sort((a, b) => b.a - a.a);
   const topRegion = regional[0];
