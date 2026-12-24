@@ -51,3 +51,18 @@ Publishing uses Grok Build (`cursor-cloud-publish-app`) with `project_dir` set t
 ## Confidentiality
 
 **INTERNAL USE ONLY — GDM.** Do not commit the raw consolidated `.xlsx` to this repository.
+
+## Reporting regions
+
+Regional comparison charts treat **India** as its own reporting region (India CP). **AMEA** aggregates exclude India; other AMEA areas (ASIA, AME, Russia & Kazakhstan, etc.) stay in AMEA.
+
+## Flagship programme icons
+
+Official GDM flagship icons live under `web/public/flagship/` (sourced from the GDM flagship logos pack):
+
+| Programme | File |
+|-----------|------|
+| Lighthouse | `lighthouse.svg` (`…DM Lighthouses ICON.svg`) |
+| DM Entrepreneurs Club | `entrepreneurs-club.svg` |
+| DMS completed | `dms.svg` (`…DMS ICON.svg`) |
+| LevelUp | `levelup.svg` (`…LevelUP ICON.svg`) |

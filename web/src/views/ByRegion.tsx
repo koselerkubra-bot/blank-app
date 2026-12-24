@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   Bar,
   BarChart,
@@ -25,9 +25,12 @@ import {
   capabilityLabels,
   marketLabel,
   markets,
+  marketsForRegion,
   regions,
+  reportingRegionForMarket,
   round1,
 } from "../lib/data";
+import { TrendDelta } from "../components/TrendDelta";
 import { heatmapCellInsight, marketInsight } from "../lib/insights";
 import { CAPABILITY_COLORS, YEAR_2025, regionColor } from "../lib/theme";
 import type { CapabilityKey, Market } from "../lib/types";
@@ -53,7 +56,7 @@ export function ByRegion({
   }, [initialRegion, onInitialRegionConsumed]);
 
   const slice = useMemo(() => {
-    let s = markets.filter((m) => m.region === region);
+    let s = marketsForRegion(region);
     if (area) s = s.filter((m) => m.area === area);
     return s;
   }, [region, area]);
@@ -81,7 +84,7 @@ export function ByRegion({
     name: marketLabel(m),
     score: m.score2026,
     market: m,
-    fill: regionColor(m.region),
+    fill: regionColor(reportingRegionForMarket(m)),
   }));
 
   const scatterData = slice.map((m) => ({
@@ -142,8 +145,13 @@ export function ByRegion({
         <dl className="mt-4 grid grid-cols-2 gap-2 text-sm">
           <Stat label="Markets" value={String(slice.length)} />
           <Stat label="Slice avg" value={sliceAvg.toFixed(1)} accent={accent} />
-          <Stat label="vs Global" value={`${(sliceAvg - globalAvg >= 0 ? "+" : "") + (sliceAvg - globalAvg).toFixed(1)}`} />
-          {yoy != null && <Stat label="YoY" value={yoy >= 0 ? `+${yoy.toFixed(1)}` : yoy.toFixed(1)} />}
+          <Stat
+            label="vs Global"
+            value={<TrendDelta value={round1(sliceAvg - globalAvg)} className="text-lg font-bold" />}
+          />
+          {yoy != null && (
+            <Stat label="YoY" value={<TrendDelta value={yoy} className="text-lg font-bold" />} />
+          )}
         </dl>
       </BiWidget>
 
@@ -260,7 +268,15 @@ export function ByRegion({
   );
 }
 
-function Stat({ label, value, accent }: { label: string; value: string; accent?: string }) {
+function Stat({
+  label,
+  value,
+  accent,
+}: {
+  label: string;
+  value: ReactNode;
+  accent?: string;
+}) {
   return (
     <div className="rounded-lg bg-slate-50 p-2">
       <dt className="text-xs text-slate-500">{label}</dt>
@@ -298,7 +314,7 @@ function RegionHeatmap({
             <tr key={m.id} className="border-t border-slate-100">
               <td
                 className="sticky left-0 z-10 cursor-pointer bg-white p-2 font-medium hover:underline"
-                style={{ color: regionColor(m.region) }}
+                style={{ color: regionColor(reportingRegionForMarket(m)) }}
                 onClick={() => onSelectMarket(m)}
               >
                 {marketLabel(m)}

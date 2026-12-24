@@ -21,6 +21,8 @@ import {
 } from "recharts";
 import { BiWidget } from "../components/BiWidget";
 import { KpiTiles } from "../components/KpiTiles";
+import { ProgrammeIcon } from "../components/MarketFlags";
+import { TrendDelta } from "../components/TrendDelta";
 import { RegionalMapPanel } from "../components/RegionalMapPanel";
 import { CAPABILITY_KEYS } from "../lib/capabilities";
 import { capabilityTrendLines, globalMaturityTrend, marketsAboveScore, topMarkets } from "../lib/biStats";
@@ -30,6 +32,7 @@ import {
   capabilityLabels,
   marketLabel,
   markets,
+  marketsForRegion,
   regions,
   round1,
 } from "../lib/data";
@@ -38,8 +41,6 @@ import {
   CAPABILITY_COLORS,
   PROGRAMME_STYLES,
   YEAR_2025,
-  YOY_DOWN,
-  YOY_UP,
   regionColor,
 } from "../lib/theme";
 import type { CapabilityKey, Market } from "../lib/types";
@@ -84,7 +85,7 @@ export function GlobalOverview({
   const dmsAvgWithout = avg(dmsWithout.map((m) => m.score2026)) ?? 0;
 
   const regionalData = regions().map((region) => {
-    const slice = markets.filter((m) => m.region === region);
+    const slice = marketsForRegion(region);
     return {
       region: region.length > 10 ? region.slice(0, 9) + "…" : region,
       full: region,
@@ -100,7 +101,7 @@ export function GlobalOverview({
   const paidMediaByRegion = regions()
     .map((region) => ({
       region: region.slice(0, 8),
-      pct: round1((avg(markets.filter((m) => m.region === region).map((m) => m.paidMediaShareDigital2026)) ?? 0) * 100),
+      pct: round1((avg(marketsForRegion(region).map((m) => m.paidMediaShareDigital2026)) ?? 0) * 100),
     }))
     .filter((r) => r.pct > 0);
 
@@ -310,7 +311,7 @@ export function GlobalOverview({
         className="col-span-12 lg:col-span-7"
         accent="#2563eb"
         title="Regional comparison"
-        subtitle="2026 overall simple average by region (CP and Seeds included per region definition)."
+        subtitle="2026 overall simple average by reporting region (India separate from AMEA; CP and Seeds included)."
         bodyClassName="h-64 md:h-72"
       >
         <ResponsiveContainer width="100%" height="100%">
@@ -405,7 +406,10 @@ function ProgrammeGrid() {
           style={{ borderTopWidth: 4, borderTopColor: row.style.hex }}
           title={programmeInsight(row.programme, row.withAvg, row.withoutAvg, row.withN, row.withoutN)}
         >
-          <p className="font-semibold text-slate-800">{row.programme}</p>
+          <div className="flex items-center gap-2">
+            <ProgrammeIcon programmeKey={row.flag} size={24} />
+            <p className="font-semibold text-slate-800">{row.programme}</p>
+          </div>
           <p className="mt-2 text-2xl font-bold" style={{ color: row.style.hex }}>
             {row.withAvg?.toFixed(1) ?? "—"}
           </p>
@@ -443,8 +447,8 @@ function MoverTable({
             >
               <td className="py-2 font-medium">{marketLabel(m)}</td>
               <td className="py-2">{m.score2026?.toFixed(1)}</td>
-              <td className="py-2 font-semibold" style={{ color: ch >= 0 ? YOY_UP : YOY_DOWN }}>
-                {ch >= 0 ? `+${ch.toFixed(1)}` : ch.toFixed(1)}
+              <td className="py-2">
+                <TrendDelta value={ch} />
               </td>
             </tr>
           );

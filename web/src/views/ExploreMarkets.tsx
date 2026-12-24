@@ -2,9 +2,9 @@ import { useMemo, useState } from "react";
 import { BiWidget } from "../components/BiWidget";
 import { Card } from "../components/KpiCards";
 import { MarketFlags } from "../components/MarketFlags";
-import { marketLabel, markets } from "../lib/data";
+import { marketLabel, markets, regions, reportingRegionForMarket } from "../lib/data";
+import { TrendDelta } from "../components/TrendDelta";
 import { marketInsight } from "../lib/insights";
-import { YOY_DOWN, YOY_UP } from "../lib/theme";
 import type { Market } from "../lib/types";
 
 export function ExploreMarkets({ onSelectMarket }: { onSelectMarket: (m: Market) => void }) {
@@ -14,7 +14,7 @@ export function ExploreMarkets({ onSelectMarket }: { onSelectMarket: (m: Market)
   const filtered = useMemo(() => {
     const lower = q.trim().toLowerCase();
     return markets
-      .filter((m) => !regionFilter || m.region === regionFilter)
+      .filter((m) => !regionFilter || reportingRegionForMarket(m) === regionFilter)
       .filter((m) => {
         if (!lower) return true;
         const hay = `${m.market} ${m.bu} ${m.region} ${m.area}`.toLowerCase();
@@ -23,7 +23,7 @@ export function ExploreMarkets({ onSelectMarket }: { onSelectMarket: (m: Market)
       .sort((a, b) => a.globalRank - b.globalRank);
   }, [q, regionFilter]);
 
-  const regionOpts = [...new Set(markets.map((m) => m.region))].sort();
+  const regionOpts = regions();
 
   return (
     <div className="grid grid-cols-12 gap-4 lg:gap-5">
@@ -65,7 +65,7 @@ export function ExploreMarkets({ onSelectMarket }: { onSelectMarket: (m: Market)
         className="col-span-12"
         accentIndex={2}
         title="All markets — 2026 results"
-        subtitle={`${filtered.length} markets shown. Programme badges: LH magenta, EC green, DMS blue, LU orange. Click any row for full detail.`}
+        subtitle={`${filtered.length} markets shown. Programme icons from GDM flagship pack. Click any row for full detail.`}
         bodyClassName="h-auto"
       >
         <MarketsTable filtered={filtered} onSelectMarket={onSelectMarket} />
@@ -96,8 +96,6 @@ function MarketsTable({
         </thead>
         <tbody>
           {filtered.map((m) => {
-            const ch = m.changeVs2025;
-            const color = ch == null ? undefined : ch > 0 ? YOY_UP : ch < 0 ? YOY_DOWN : "#64748b";
             return (
               <tr
                 key={m.id}
@@ -108,12 +106,12 @@ function MarketsTable({
                 <td className="px-3 py-3 text-slate-500">{m.globalRank}</td>
                 <td className="px-3 py-3 font-medium">{marketLabel(m)}</td>
                 <td className="px-3 py-3 text-slate-600">
-                  {m.region}
-                  {m.area ? ` · ${m.area}` : ""}
+                  {reportingRegionForMarket(m)}
+                  {m.area && reportingRegionForMarket(m) !== m.area ? ` · ${m.area}` : ""}
                 </td>
                 <td className="px-3 py-3">{m.score2026?.toFixed(1) ?? "—"}</td>
-                <td className="px-3 py-3 font-medium" style={{ color }}>
-                  {ch != null ? (ch >= 0 ? `+${ch.toFixed(1)}` : ch.toFixed(1)) : "—"}
+                <td className="px-3 py-3">
+                  <TrendDelta value={m.changeVs2025} />
                 </td>
                 <td className="px-3 py-3">
                   <MarketFlags market={m} size="md" />

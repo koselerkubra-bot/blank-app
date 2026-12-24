@@ -1,5 +1,6 @@
 import iso31661 from "iso-3166-1";
-import { avg, marketLabel, markets, round1 } from "./data";
+import { avg, marketLabel, markets, marketsForRegion, round1 } from "./data";
+import { REPORTING_REGION_INDIA } from "./reportingRegions";
 import { REGION_COLORS } from "./theme";
 import type { Market } from "./types";
 
@@ -28,7 +29,7 @@ export const MAP_REGION_LABELS: Record<MapRegionKey, string> = {
 export const MAP_REGION_COLORS: Record<MapRegionKey, string> = {
   europe: REGION_COLORS.Europe,
   amea: REGION_COLORS.AMEA,
-  india: "#b45309",
+  india: REGION_COLORS.India,
   russia_kz: "#f97316",
   latam: REGION_COLORS.LATAM,
   brazil: REGION_COLORS.Brazil,
@@ -40,7 +41,7 @@ export const MAP_REGION_COLORS: Record<MapRegionKey, string> = {
 export const MAP_REGION_TO_DMMM_REGION: Record<MapRegionKey, string> = {
   europe: "Europe",
   amea: "AMEA",
-  india: "AMEA",
+  india: "India",
   russia_kz: "AMEA",
   latam: "LATAM",
   brazil: "Brazil",
@@ -170,15 +171,25 @@ function buildCountryMaps() {
   }
 
   const regionalAvgs = new Map<string, number>();
-  for (const r of new Set(markets.map((x) => x.region))) {
-    const slice = markets.filter((x) => x.region === r);
-    regionalAvgs.set(r, round1(avg(slice.map((x) => x.score2026Exact)) ?? 0));
+  const reportingKeys = [
+    "Europe",
+    "AMEA",
+    REPORTING_REGION_INDIA,
+    "LATAM",
+    "Brazil",
+    "North America",
+    "Australia & Japan",
+  ];
+  for (const r of reportingKeys) {
+    const slice = marketsForRegion(r);
+    if (slice.length) regionalAvgs.set(r, round1(avg(slice.map((x) => x.score2026Exact)) ?? 0));
   }
 
   const isoToMeta = new Map<string, CountryMapMeta>();
   for (const [iso, mktList] of isoToMarkets) {
     const mapRegion = isoToRegion.get(iso)!;
-    const dmmmRegion = MAP_REGION_TO_DMMM_REGION[mapRegion];
+    const dmmmRegion =
+      mapRegion === "india" ? REPORTING_REGION_INDIA : MAP_REGION_TO_DMMM_REGION[mapRegion];
     isoToMeta.set(iso, {
       mapRegion,
       dmmmRegion,

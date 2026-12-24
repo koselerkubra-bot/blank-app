@@ -10,7 +10,9 @@ import {
   YAxis,
 } from "recharts";
 import { CAPABILITY_KEYS } from "../lib/capabilities";
-import { avg, capabilityLabels, marketLabel, markets, round1 } from "../lib/data";
+import { avg, capabilityLabels, marketLabel, markets, reportingRegionForMarket, round1 } from "../lib/data";
+import { deltaArrowPrefix, formatSignedDelta } from "../lib/deltaFormat";
+import { TrendDelta } from "./TrendDelta";
 import { marketInsight } from "../lib/insights";
 import { CAPABILITY_COLORS, SYNGENTA_NAVY, YEAR_2025, regionColor } from "../lib/theme";
 import type { CapabilityKey, Market } from "../lib/types";
@@ -58,7 +60,7 @@ export function MarketDetail({ market, onClose }: Props) {
             <p className="text-xs uppercase tracking-wide text-white/80">Market detail</p>
             <h2 className="text-xl font-semibold sm:text-2xl">{marketLabel(market)}</h2>
             <p className="mt-1 text-sm text-white/90">
-              <span style={{ color: "#fef08a" }}>{market.region}</span>
+              <span style={{ color: "#fef08a" }}>{reportingRegionForMarket(market)}</span>
               {market.area ? ` · ${market.area}` : ""} · Rank #{market.globalRank} of 63
             </p>
             <div className="mt-3">
@@ -75,7 +77,7 @@ export function MarketDetail({ market, onClose }: Props) {
         </header>
 
         <div className="flex-1 space-y-5 overflow-y-auto px-5 py-5 sm:px-7">
-          <Card className="border-l-4" style={{ borderLeftColor: regionColor(market.region) }}>
+          <Card className="border-l-4" style={{ borderLeftColor: regionColor(reportingRegionForMarket(market)) }}>
             <h3 className="text-sm font-semibold text-slate-800">Insight summary</h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-700">{marketInsight(market)}</p>
             <p className="mt-2 text-xs text-slate-500">
@@ -83,8 +85,8 @@ export function MarketDetail({ market, onClose }: Props) {
               {market.changeVs2025 != null && (
                 <>
                   {" "}
-                  Year-on-year: {market.changeVs2025 >= 0 ? "up" : "down"}{" "}
-                  {Math.abs(market.changeVs2025).toFixed(1)} vs published 2025.
+                  Year-on-year: <TrendDelta value={market.changeVs2025} className="inline font-semibold" /> vs
+                  published 2025.
                 </>
               )}
             </p>
@@ -204,11 +206,16 @@ function CapChart({
               if (!active || !payload?.length) return null;
               const row = payload[0].payload as (typeof capData)[0];
               const gCap = avg(markets.map((m) => m.capabilities2026[row.key as CapabilityKey]));
+              const capDelta =
+                row.y2025 != null && row.y2026 != null ? row.y2026 - row.y2025 : null;
               return (
                 <div className="max-w-xs rounded-lg border border-slate-200 bg-white p-3 text-xs shadow-lg">
                   <p>
                     {market.market} {market.bu}, {row.fullLabel}: 2025 {row.y2025?.toFixed(1) ?? "n/a"}, 2026{" "}
-                    {row.y2026?.toFixed(1) ?? "n/a"}, 2027 target {row.target?.toFixed(1) ?? "n/a"}.
+                    {row.y2026?.toFixed(1) ?? "n/a"}
+                    {capDelta != null &&
+                      ` (${deltaArrowPrefix(capDelta)}${formatSignedDelta(capDelta)} vs 2025)`}
+                    , 2027 target {row.target?.toFixed(1) ?? "n/a"}.
                   </p>
                   <p className="mt-1 text-slate-500">Global avg this capability (2026): {gCap != null ? gCap.toFixed(1) : "n/a"}</p>
                 </div>

@@ -1,5 +1,16 @@
 import raw from "../data/markets.generated.json";
+import {
+  areasForReportingRegion,
+  marketsInReportingRegion,
+  reportingRegions as reportingRegionsList,
+} from "./reportingRegions";
 import type { CapabilityKey, Dataset, Market } from "./types";
+
+export {
+  isIndiaMarket,
+  reportingRegionForMarket,
+  REPORTING_REGION_INDIA,
+} from "./reportingRegions";
 
 export const dataset = raw as Dataset;
 
@@ -10,12 +21,17 @@ export function marketLabel(m: Market): string {
   return `${m.market} ${m.bu}`;
 }
 
+/** Reporting regions for comparisons (India separate from AMEA). */
 export function regions(): string[] {
-  return [...new Set(markets.map((m) => m.region))].sort();
+  return reportingRegionsList(markets);
 }
 
 export function areasForRegion(region: string): string[] {
-  return [...new Set(markets.filter((m) => m.region === region).map((m) => m.area))].sort();
+  return areasForReportingRegion(region, markets);
+}
+
+export function marketsForRegion(region: string): Market[] {
+  return marketsInReportingRegion(region, markets);
 }
 
 export function avg(values: (number | null | undefined)[]): number | null {

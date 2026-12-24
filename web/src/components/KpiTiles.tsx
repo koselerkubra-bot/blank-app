@@ -4,11 +4,12 @@ import {
   capabilityGlobalAverages,
   capabilityLabels,
   markets,
+  marketsForRegion,
   regions,
   round1,
 } from "../lib/data";
 import { globalKpis } from "../lib/data";
-import { YOY_DOWN, YOY_UP } from "../lib/theme";
+import { DELTA_DOWN, DELTA_NEUTRAL, DELTA_UP } from "../lib/theme";
 
 export function KpiTiles() {
   const k = globalKpis();
@@ -25,7 +26,7 @@ export function KpiTiles() {
   }
   const regional = regions().map((r) => ({
     r,
-    a: round1(avg(markets.filter((m) => m.region === r).map((m) => m.score2026Exact)) ?? 0),
+    a: round1(avg(marketsForRegion(r).map((m) => m.score2026Exact)) ?? 0),
   }));
   regional.sort((a, b) => b.a - a.a);
   const topRegion = regional[0];
@@ -64,7 +65,7 @@ export function KpiTiles() {
     },
     {
       label: "Top region",
-      value: topRegion?.r.slice(0, 12) ?? "—",
+      value: topRegion?.r ?? "—",
       delta: topRegion ? `${topRegion.a.toFixed(1)} avg` : "",
       up: null,
       tint: "bg-amber-50 border-amber-100",
@@ -73,7 +74,7 @@ export function KpiTiles() {
       label: "Weakest capability",
       value: weakestVal < Infinity ? weakestVal.toFixed(1) : "—",
       delta: capabilityLabels[weakestKey].replace("Influencer Mkt & Partnership", "Influencer").slice(0, 22),
-      up: false,
+      up: null,
       tint: "bg-rose-50 border-rose-100",
     },
   ];
@@ -94,11 +95,11 @@ export function KpiTiles() {
               className="mt-2 inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold sm:text-xs"
               style={{
                 backgroundColor:
-                  t.up === true ? `${YOY_UP}22` : t.up === false ? `${YOY_DOWN}22` : "#64748b22",
-                color: t.up === true ? YOY_UP : t.up === false ? YOY_DOWN : "#475569",
+                  t.up === true ? `${DELTA_UP}22` : t.up === false ? `${DELTA_DOWN}22` : `${DELTA_NEUTRAL}33`,
+                color: t.up === true ? DELTA_UP : t.up === false ? DELTA_DOWN : "#475569",
               }}
             >
-              {t.up === true ? "▲ " : t.up === false ? "▼ " : "● "}
+              {t.up === true ? "↑ " : t.up === false ? "↓ " : "— "}
               {t.delta}
             </span>
           )}

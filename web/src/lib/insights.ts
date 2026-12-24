@@ -1,4 +1,5 @@
-import { avg, capabilityLabels, marketLabel, markets, round1 } from "./data";
+import { avg, capabilityLabels, marketLabel, markets, marketsForRegion, round1 } from "./data";
+import { deltaArrowPrefix, formatSignedDelta } from "./deltaFormat";
 import type { CapabilityKey, Market } from "./types";
 import { CAPABILITY_KEYS } from "./capabilities";
 
@@ -35,8 +36,7 @@ export function marketInsight(m: Market): string {
   const total = markets.length;
   let line = `${label}: ${fmt(score)} overall, rank #${rank} of ${total}`;
   if (m.changeVs2025 != null) {
-    const sign = m.changeVs2025 >= 0 ? "+" : "";
-    line += `; ${sign}${fmt(m.changeVs2025)} vs 2025`;
+    line += `; ${deltaArrowPrefix(m.changeVs2025)}${formatSignedDelta(m.changeVs2025)} vs 2025`;
   }
   const { strong, weak } = strongestWeakest(m, 2026);
   if (strong && weak) {
@@ -52,13 +52,12 @@ function globalOverall2026(): number {
 }
 
 export function regionBarInsight(region: string, avgScore: number | null): string {
-  const count = markets.filter((r) => r.region === region).length;
+  const count = marketsForRegion(region).length;
   const globalAvg = globalOverall2026();
   let t = `${region}: ${count} markets, average ${fmt(avgScore)} in 2026`;
   if (avgScore != null) {
     const delta = avgScore - globalAvg;
-    const sign = delta >= 0 ? "+" : "";
-    t += ` (${sign}${fmt(delta)} vs global ${fmt(globalAvg)})`;
+    t += ` (${deltaArrowPrefix(delta)}${formatSignedDelta(delta)} vs global ${fmt(globalAvg)})`;
   }
   return t + `\nGlobal average across 63 markets: ${fmt(globalAvg)}.`;
 }
@@ -72,8 +71,7 @@ export function capabilityBarInsight(
   let t = `${label}: global average ${fmt(y2026)} in 2026`;
   if (y2025 != null && y2026 != null) {
     const d = y2026 - y2025;
-    const sign = d >= 0 ? "+" : "";
-    t += ` (${fmt(y2025)} in 2025, ${sign}${fmt(d)} YoY)`;
+    t += ` (${fmt(y2025)} in 2025, ${deltaArrowPrefix(d)}${formatSignedDelta(d)} YoY)`;
   }
   return t + ".";
 }
