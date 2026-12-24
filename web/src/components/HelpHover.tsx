@@ -8,6 +8,13 @@ interface Props {
   style?: CSSProperties;
 }
 
+const BLOCK_TAGS = new Set(["h1", "h2", "h3", "h4", "p", "div"]);
+
+function displayClass(Tag: ElementType): string {
+  const name = typeof Tag === "string" ? Tag : "";
+  return BLOCK_TAGS.has(name) ? "block" : "inline-block";
+}
+
 /** Hover (or focus-within) popover for widget titles and KPI labels. */
 export function HelpHover({ children, help, as: Tag = "span", className = "", style }: Props) {
   if (!help.trim()) {
@@ -17,9 +24,10 @@ export function HelpHover({ children, help, as: Tag = "span", className = "", st
       </Tag>
     );
   }
+  const layout = displayClass(Tag);
   return (
     <Tag
-      className={`group/help relative inline-block max-w-full cursor-help underline decoration-slate-300 decoration-dotted underline-offset-2 ${className}`}
+      className={`group/help relative ${layout} max-w-full cursor-help underline decoration-slate-300 decoration-dotted underline-offset-2 ${className}`}
       style={style}
       tabIndex={0}
       aria-describedby={undefined}

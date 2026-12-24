@@ -59,7 +59,7 @@ export function BiWidget({
         <HelpHover
           as="p"
           help={sHelp}
-          className="mt-1 text-xs leading-relaxed text-slate-500 md:text-sm"
+          className="mt-2 text-xs leading-relaxed text-slate-500 md:text-sm"
         >
           {subtitle}
         </HelpHover>
