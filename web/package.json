@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "prebuild": "python3 ../scripts/generate_markets_json.py || true",
+    "prebuild": "test -f src/data/markets.generated.json || (python3 ../scripts/generate_markets_json.py 2>/dev/null || true)",
+    "regenerate-data": "python3 ../scripts/generate_markets_json.py",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview"

@@ -46,7 +46,12 @@ Then restart the dev server or run `npm run build` inside `web/`.
 
 ## Publish
 
-Publishing uses Grok Build (`cursor-cloud-publish-app`) with `project_dir` set to `web`. The app is **private** (GDM / owner sign-in only).
+The deployable app lives in **`web/`** (not the repo root). Publishing must use `project_dir: "web"` and slug **`dmmm-2026`**.
+
+1. `cd web && npm run build` must succeed (committed `src/data/markets.generated.json` is used on the host; Python/xlsx is optional).
+2. In Grok Build, confirm the **private** publish proposal when prompted (only you can open the live URL after sign-in).
+
+The app is **private** (GDM / owner sign-in only).
 
 ## Confidentiality
 
