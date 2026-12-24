@@ -1,17 +1,18 @@
+import { marketCount } from "../lib/data";
 import type { ViewId } from "../lib/types";
 
 const COPY: Record<ViewId, { title: string; body: string }> = {
   global: {
     title: "Global overview",
-    body: "This page summarises all 63 markets in the 2026 DMMM results. Use the charts to compare regions, business units, programmes, and capabilities. Hover any bar or point for an auto-generated insight; click a market name in the tables to open its detail drawer.",
+    body: `This page summarises all ${marketCount} CP markets in the 2026 DMMM results. Use the charts to compare regions, programmes, and capabilities. Hover any bar or point for an auto-generated insight; click a market name in the tables to open its detail drawer.`,
   },
   region: {
     title: "Regional deep dive",
-    body: "Choose a region and optionally an area to filter the 63-market dataset. Compare capability averages year-on-year, scan market rankings, and use the heatmap to spot outliers within your slice. Insights in tooltips include comparison to the global picture where helpful.",
+    body: `Choose a region and optionally an area to filter the ${marketCount}-market CP dataset. Compare capability averages year-on-year, scan market rankings, and use the heatmap to spot outliers within your slice.`,
   },
   explore: {
     title: "Explore markets",
-    body: "Search and sort the full market list. Each row is one country plus business unit (CP or Seeds). Click a row to open the detail drawer with capability scores, Global Metrics, paid media share of digital (where reported), MaSE, tools, and programme flags.",
+    body: `Search and sort the full CP market list (${marketCount} countries). Click a row to open the detail drawer with capability scores, Global Metrics, paid media share of digital (where reported), MaSE, tools, and programme flags.`,
   },
 };
 

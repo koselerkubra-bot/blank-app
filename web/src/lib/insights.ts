@@ -1,4 +1,4 @@
-import { avg, capabilityLabels, marketLabel, markets, marketsForRegion, round1 } from "./data";
+import { avg, capabilityLabels, marketCount, marketLabel, markets, marketsForRegion, round1 } from "./data";
 import { deltaArrowPrefix, formatSignedDelta } from "./deltaFormat";
 import type { CapabilityKey, Market } from "./types";
 import { CAPABILITY_KEYS } from "./capabilities";
@@ -59,7 +59,7 @@ export function regionBarInsight(region: string, avgScore: number | null): strin
     const delta = avgScore - globalAvg;
     t += ` (${deltaArrowPrefix(delta)}${formatSignedDelta(delta)} vs global ${fmt(globalAvg)})`;
   }
-  return t + `\nGlobal average across 63 markets: ${fmt(globalAvg)}.`;
+  return t + `\nGlobal average across ${marketCount} CP markets: ${fmt(globalAvg)}.`;
 }
 
 export function capabilityBarInsight(

@@ -15,10 +15,11 @@ export {
 export const dataset = raw as Dataset;
 
 export const markets: Market[] = dataset.markets;
+export const marketCount = markets.length;
 export const capabilityLabels = dataset.capabilityLabels;
 
 export function marketLabel(m: Market): string {
-  return `${m.market} ${m.bu}`;
+  return m.market;
 }
 
 /** Reporting regions for comparisons (India separate from AMEA). */

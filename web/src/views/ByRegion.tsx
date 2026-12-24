@@ -24,6 +24,7 @@ import {
   avg,
   capabilityLabels,
   marketLabel,
+  marketCount,
   markets,
   marketsForRegion,
   regions,
@@ -207,7 +208,7 @@ export function ByRegion({
         <ResponsiveContainer width="100%" height="100%">
           <ScatterChart margin={{ bottom: 8 }}>
             <CartesianGrid strokeDasharray="3 3" />
-            <XAxis type="number" dataKey="x" reversed domain={[1, 63]} tick={{ fontSize: 10 }} />
+            <XAxis type="number" dataKey="x" reversed domain={[1, marketCount]} tick={{ fontSize: 10 }} />
             <YAxis type="number" dataKey="y" domain={[0, 4]} tick={{ fontSize: 10 }} />
             <ZAxis type="number" dataKey="z" range={[60, 160]} />
             <Tooltip

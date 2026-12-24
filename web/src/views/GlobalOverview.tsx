@@ -31,6 +31,7 @@ import {
   capabilityGlobalAverages,
   capabilityLabels,
   marketLabel,
+  marketCount,
   markets,
   marketsForRegion,
   regions,
@@ -113,7 +114,7 @@ export function GlobalOverview({
         className="col-span-12 lg:col-span-4"
         accentIndex={0}
         title="Maturity goal — share above 2.0 overall"
-        subtitle="Percent of 63 markets with rounded 2026 overall score at or above 2.0 on the 0–4 scale."
+        subtitle={`Percent of ${marketCount} CP markets with rounded 2026 overall score at or above 2.0 on the 0–4 scale.`}
         bodyClassName="h-56 md:h-64"
       >
         <div className="flex h-full items-center gap-2">
@@ -311,7 +312,7 @@ export function GlobalOverview({
         className="col-span-12 lg:col-span-7"
         accent="#2563eb"
         title="Regional comparison"
-        subtitle="2026 overall simple average by reporting region (India separate from AMEA; CP and Seeds included)."
+        subtitle="2026 overall simple average by reporting region (CP only; India separate from AMEA)."
         bodyClassName="h-64 md:h-72"
       >
         <ResponsiveContainer width="100%" height="100%">

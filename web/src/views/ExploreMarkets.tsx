@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { BiWidget } from "../components/BiWidget";
 import { Card } from "../components/KpiCards";
 import { MarketFlags } from "../components/MarketFlags";
-import { marketLabel, markets, regions, reportingRegionForMarket } from "../lib/data";
+import { marketCount, marketLabel, markets, regions, reportingRegionForMarket } from "../lib/data";
 import { TrendDelta } from "../components/TrendDelta";
 import { marketInsight } from "../lib/insights";
 import type { Market } from "../lib/types";
@@ -30,7 +30,7 @@ export function ExploreMarkets({ onSelectMarket }: { onSelectMarket: (m: Market)
       <Card className="col-span-12">
         <h2 className="text-base font-semibold text-slate-800">Search and filter</h2>
         <p className="mt-1 text-sm text-slate-600">
-          Narrow the list by text or region. Global rank sorts the table (#1 = highest 2026 overall among 63 markets).
+          Narrow the list by text or region. Global rank sorts the table (#1 = highest 2026 overall among {marketCount} CP markets).
         </p>
         <div className="mt-4 flex flex-wrap gap-4">
           <label className="min-w-[240px] flex-1 text-sm">

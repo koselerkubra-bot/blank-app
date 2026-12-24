@@ -10,7 +10,7 @@ import {
   YAxis,
 } from "recharts";
 import { CAPABILITY_KEYS } from "../lib/capabilities";
-import { avg, capabilityLabels, marketLabel, markets, reportingRegionForMarket, round1 } from "../lib/data";
+import { avg, capabilityLabels, marketCount, marketLabel, markets, reportingRegionForMarket, round1 } from "../lib/data";
 import { deltaArrowPrefix, formatSignedDelta } from "../lib/deltaFormat";
 import { TrendDelta } from "./TrendDelta";
 import { marketInsight } from "../lib/insights";
@@ -61,7 +61,7 @@ export function MarketDetail({ market, onClose }: Props) {
             <h2 className="text-xl font-semibold sm:text-2xl">{marketLabel(market)}</h2>
             <p className="mt-1 text-sm text-white/90">
               <span style={{ color: "#fef08a" }}>{reportingRegionForMarket(market)}</span>
-              {market.area ? ` · ${market.area}` : ""} · Rank #{market.globalRank} of 63
+              {market.area ? ` · ${market.area}` : ""} · Rank #{market.globalRank} of {marketCount} (CP)
             </p>
             <div className="mt-3">
               <MarketFlags market={market} size="md" />

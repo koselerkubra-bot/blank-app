@@ -72,6 +72,9 @@ def main() -> int:
     for row in rows[1:]:
         if not g(row, "In 2026 results") or str(g(row, "In 2026 results")).strip() != "Yes":
             continue
+        bu = str(g(row, "BU") or "").strip()
+        if bu != "CP":
+            continue
         caps26 = {}
         caps25 = {}
         targets27 = {}
@@ -97,7 +100,7 @@ def main() -> int:
                 "score2026Exact": num(g(row, "2026 (exact)")),
                 "score2026": num(g(row, "2026 (1 decimal)")),
                 "changeVs2025": num(g(row, "Change vs 2025")),
-                "globalRank": int(g(row, "Global rank 2026 (of 63)") or 0),
+                "globalRank": 0,
                 "target2027Overall": num(g(row, "2027 target (overall)")),
                 "capabilities2026": caps26,
                 "capabilities2025": caps25,
@@ -124,6 +127,15 @@ def main() -> int:
             }
         )
 
+    markets.sort(
+        key=lambda m: (
+            -(m["score2026Exact"] if m["score2026Exact"] is not None else -1),
+            m["market"] or "",
+        )
+    )
+    for i, m in enumerate(markets, start=1):
+        m["globalRank"] = i
+
     ref_ws = wb["Reference"]
     ref_rows = list(ref_ws.iter_rows(values_only=True))
     ref_headers = [str(h).strip() if h else "" for h in ref_rows[0]]
@@ -143,6 +155,7 @@ def main() -> int:
 
     payload = {
         "generatedFrom": str(xlsx),
+        "scope": "CP",
         "marketCount": len(markets),
         "markets": markets,
         "reference": reference,

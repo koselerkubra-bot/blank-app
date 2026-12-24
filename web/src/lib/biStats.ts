@@ -1,5 +1,5 @@
 import { CAPABILITY_KEYS } from "./capabilities";
-import { avg, capabilityGlobalAverages, markets, round1 } from "./data";
+import { avg, capabilityGlobalAverages, marketLabel, markets, round1 } from "./data";
 
 export function marketsAboveScore(threshold: number) {
   const above = markets.filter((m) => (m.score2026 ?? 0) >= threshold).length;
@@ -32,7 +32,7 @@ export function topMarkets(n: number) {
     .sort((a, b) => (b.score2026 ?? 0) - (a.score2026 ?? 0))
     .slice(0, n)
     .map((m) => ({
-      name: `${m.market} ${m.bu}`,
+      name: marketLabel(m),
       score: m.score2026 ?? 0,
       market: m,
     }));

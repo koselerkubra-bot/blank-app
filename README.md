@@ -1,6 +1,6 @@
 # DMMM 2026 Executive Dashboard
 
-Private GDM web dashboard for the 63 markets in the 2026 DMMM consolidated results.
+Private GDM web dashboard for **CP markets only** in the 2026 DMMM consolidated results (Seeds rows excluded).
 
 ## Stack
 
