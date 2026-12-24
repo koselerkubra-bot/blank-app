@@ -107,6 +107,7 @@ export function ByRegion({
       <BiWidget
         className="col-span-12 xl:col-span-3"
         accent={accent}
+        helpId="region-area-filter"
         title="Region & area"
         subtitle="Filters every widget on this page. Sticky on wide screens."
         bodyClassName="h-auto"
@@ -159,6 +160,7 @@ export function ByRegion({
       <BiWidget
         className="col-span-12 xl:col-span-9"
         accentIndex={1}
+        helpId="slice-cap-bars"
         title="Capability averages — 2025 vs 2026"
         subtitle="Simple average per capability in the selected slice."
         bodyClassName="h-72 md:h-80"
@@ -183,6 +185,7 @@ export function ByRegion({
       <BiWidget
         className="col-span-12 lg:col-span-5"
         accentIndex={2}
+        helpId="slice-radar"
         title="Capability radar"
         subtitle="Slice profile vs 2025 baseline."
         bodyClassName="h-72"
@@ -201,6 +204,7 @@ export function ByRegion({
       <BiWidget
         className="col-span-12 lg:col-span-4"
         accentIndex={3}
+        helpId="rank-vs-score"
         title="Rank vs score"
         subtitle="Global rank (lower is better) vs 2026 overall. Click a point for detail."
         bodyClassName="h-72"
@@ -238,6 +242,7 @@ export function ByRegion({
       <BiWidget
         className="col-span-12 lg:col-span-3"
         accentIndex={4}
+        helpId="slice-ranking"
         title="Market ranking"
         subtitle="2026 overall in this slice."
         bodyClassName="h-72"
@@ -259,6 +264,7 @@ export function ByRegion({
       <BiWidget
         className="col-span-12"
         accentIndex={5}
+        helpId="slice-heatmap"
         title="Heatmap — markets × capabilities"
         subtitle="2026 capability scores for every market in the slice."
         bodyClassName="h-auto"

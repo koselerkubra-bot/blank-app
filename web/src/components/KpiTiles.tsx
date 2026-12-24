@@ -10,6 +10,8 @@ import {
 } from "../lib/data";
 import { globalKpis } from "../lib/data";
 import { DELTA_DOWN, DELTA_NEUTRAL, DELTA_UP } from "../lib/theme";
+import { KPI_HELP } from "../lib/dashboardHelp";
+import { HelpHover } from "./HelpHover";
 
 export function KpiTiles() {
   const k = globalKpis();
@@ -87,12 +89,18 @@ export function KpiTiles() {
           key={t.label}
           className={`rounded-xl border p-4 shadow-sm ${t.tint}`}
         >
-          <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500 sm:text-xs">
+          <HelpHover
+            as="p"
+            help={KPI_HELP[t.label]?.label ?? ""}
+            className="text-[10px] font-semibold uppercase tracking-wide text-slate-500 sm:text-xs"
+          >
             {t.label}
-          </p>
+          </HelpHover>
           <p className="mt-1 text-2xl font-bold text-slate-900 md:text-3xl">{t.value}</p>
           {t.delta && (
-            <span
+            <HelpHover
+              as="span"
+              help={KPI_HELP[t.label]?.delta ?? ""}
               className="mt-2 inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-semibold sm:text-xs"
               style={{
                 backgroundColor:
@@ -102,7 +110,7 @@ export function KpiTiles() {
             >
               {t.up === true ? "↑ " : t.up === false ? "↓ " : "— "}
               {t.delta}
-            </span>
+            </HelpHover>
           )}
         </div>
       ))}

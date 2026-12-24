@@ -3,6 +3,8 @@ import { BiWidget } from "../components/BiWidget";
 import { Card } from "../components/KpiCards";
 import { MarketFlags } from "../components/MarketFlags";
 import { marketCount, marketLabel, markets, regions, reportingRegionForMarket } from "../lib/data";
+import { WIDGET_HELP } from "../lib/dashboardHelp";
+import { HelpHover } from "../components/HelpHover";
 import { TrendDelta } from "../components/TrendDelta";
 import { marketInsight } from "../lib/insights";
 import type { Market } from "../lib/types";
@@ -28,10 +30,21 @@ export function ExploreMarkets({ onSelectMarket }: { onSelectMarket: (m: Market)
   return (
     <div className="grid grid-cols-12 gap-4 lg:gap-5">
       <Card className="col-span-12">
-        <h2 className="text-base font-semibold text-slate-800">Search and filter</h2>
-        <p className="mt-1 text-sm text-slate-600">
-          Narrow the list by text or region. Global rank sorts the table (#1 = highest 2026 overall among {marketCount} CP markets).
-        </p>
+        <HelpHover
+          as="h2"
+          help={WIDGET_HELP["explore-search"]!.title}
+          className="text-base font-semibold text-slate-800"
+        >
+          Search and filter
+        </HelpHover>
+        <HelpHover
+          as="p"
+          help={WIDGET_HELP["explore-search"]!.subtitle}
+          className="mt-1 text-sm text-slate-600"
+        >
+          Narrow the list by text or region. Global rank sorts the table (#1 = highest 2026 overall among{" "}
+          {marketCount} CP markets).
+        </HelpHover>
         <div className="mt-4 flex flex-wrap gap-4">
           <label className="min-w-[240px] flex-1 text-sm">
             <span className="mb-1 block font-medium text-slate-600">Search</span>
@@ -64,6 +77,7 @@ export function ExploreMarkets({ onSelectMarket }: { onSelectMarket: (m: Market)
       <BiWidget
         className="col-span-12"
         accentIndex={2}
+        helpId="explore-table"
         title="All markets — 2026 results"
         subtitle={`${filtered.length} markets shown. Programme icons from GDM flagship pack. Click any row for full detail.`}
         bodyClassName="h-auto"

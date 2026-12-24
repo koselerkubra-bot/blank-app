@@ -113,6 +113,7 @@ export function GlobalOverview({
       <BiWidget
         className="col-span-12 lg:col-span-4"
         accentIndex={0}
+        helpId="maturity-goal"
         title="Maturity goal — share above 2.0 overall"
         subtitle={`Percent of ${marketCount} CP markets with rounded 2026 overall score at or above 2.0 on the 0–4 scale.`}
         bodyClassName="h-56 md:h-64"
@@ -146,6 +147,7 @@ export function GlobalOverview({
       <BiWidget
         className="col-span-12 lg:col-span-5"
         accentIndex={1}
+        helpId="global-trend"
         title="Global maturity trend"
         subtitle="Average overall score across markets with data for each year (exact 2026 average where shown)."
         bodyClassName="h-56 md:h-64"
@@ -170,6 +172,7 @@ export function GlobalOverview({
       <BiWidget
         className="col-span-12 lg:col-span-3"
         accentIndex={2}
+        helpId="dms-split"
         title="DMS programme split"
         subtitle={`Avg 2026: DMS ${dmsAvgWith.toFixed(1)} vs non-DMS ${dmsAvgWithout.toFixed(1)}.`}
         bodyClassName="h-56 md:h-64"
@@ -192,6 +195,7 @@ export function GlobalOverview({
       <BiWidget
         className="col-span-12 lg:col-span-5"
         accentIndex={3}
+        helpId="cap-spotlight"
         title="Capability spotlight — 2025 vs 2026"
         subtitle="Global simple averages for DM Strategy, SEO / AIO, and Influencer (three lowest / highest movers for executives)."
         bodyClassName="h-72 md:h-80"
@@ -221,6 +225,7 @@ export function GlobalOverview({
       <BiWidget
         className="col-span-12 lg:col-span-4"
         accentIndex={4}
+        helpId="cap-radar"
         title="Nine capabilities — global radar"
         subtitle="2025 vs 2026 global averages on the nine DMMM capabilities (simple average per capability)."
         bodyClassName="h-72 md:h-80"
@@ -240,6 +245,7 @@ export function GlobalOverview({
       <BiWidget
         className="col-span-12 lg:col-span-3"
         accentIndex={5}
+        helpId="regional-map"
         title="Regional score map"
         subtitle="Countries coloured by DMMM reporting region (2026 scope). Hover for market labels and averages; click a country in scope to open By Region."
         bodyClassName="min-h-[280px] h-72 md:h-80"
@@ -250,6 +256,7 @@ export function GlobalOverview({
       <BiWidget
         className="col-span-12 lg:col-span-6"
         accentIndex={6}
+        helpId="top-markets"
         title="Top markets by 2026 overall"
         subtitle="Highest global ranks in the consolidated 2026 results. Click a bar to open market detail."
         bodyClassName="h-80"
@@ -279,6 +286,7 @@ export function GlobalOverview({
       <BiWidget
         className="col-span-12 lg:col-span-6"
         accentIndex={7}
+        helpId="cap-ranking"
         title="Global capability ranking (2026)"
         subtitle="Horizontal bars show global average score per capability, highest first."
         bodyClassName="h-80"
@@ -311,6 +319,7 @@ export function GlobalOverview({
       <BiWidget
         className="col-span-12 lg:col-span-7"
         accent="#2563eb"
+        helpId="regional-comparison"
         title="Regional comparison"
         subtitle="2026 overall simple average by reporting region (CP only; India separate from AMEA)."
         bodyClassName="h-64 md:h-72"
@@ -345,6 +354,7 @@ export function GlobalOverview({
       <BiWidget
         className="col-span-12 lg:col-span-5"
         accent="#d97706"
+        helpId="paid-media-share"
         title="Paid media share of digital"
         subtitle="2026 self-reported % by region where available. No currency or budget amounts."
         bodyClassName="h-64 md:h-72"
@@ -363,6 +373,7 @@ export function GlobalOverview({
       <BiWidget
         className="col-span-12 lg:col-span-6"
         accent="#e11d48"
+        helpId="top-improvers"
         title="Top increases vs 2025"
         subtitle="Same-market change (rounded 2026 minus published 2025)."
         bodyClassName="h-auto min-h-0"
@@ -373,6 +384,7 @@ export function GlobalOverview({
       <BiWidget
         className="col-span-12 lg:col-span-6"
         accent="#0891b2"
+        helpId="programme-compare"
         title="Programme comparison (DMS & LevelUp)"
         subtitle="Average 2026 overall with vs without programme flag."
         bodyClassName="h-auto"

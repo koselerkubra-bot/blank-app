@@ -1,5 +1,7 @@
 import { marketCount } from "../lib/data";
+import { PAGE_INTRO_HELP } from "../lib/dashboardHelp";
 import type { ViewId } from "../lib/types";
+import { HelpHover } from "./HelpHover";
 
 const COPY: Record<ViewId, { title: string; body: string }> = {
   global: {
@@ -18,10 +20,15 @@ const COPY: Record<ViewId, { title: string; body: string }> = {
 
 export function PageIntro({ view }: { view: ViewId }) {
   const { title, body } = COPY[view];
+  const help = PAGE_INTRO_HELP[view];
   return (
     <section className="mb-6 rounded-2xl border border-slate-200/60 bg-white px-5 py-5 shadow-md shadow-slate-200/50 md:px-7 md:py-6">
-      <h1 className="text-2xl font-semibold tracking-tight text-slate-900 md:text-3xl">{title}</h1>
-      <p className="mt-2 max-w-4xl text-sm leading-relaxed text-slate-600 md:text-base">{body}</p>
+      <HelpHover as="h1" help={help.title} className="text-2xl font-semibold tracking-tight text-slate-900 md:text-3xl">
+        {title}
+      </HelpHover>
+      <HelpHover as="p" help={help.body} className="mt-2 max-w-4xl text-sm leading-relaxed text-slate-600 md:text-base">
+        {body}
+      </HelpHover>
     </section>
   );
 }
