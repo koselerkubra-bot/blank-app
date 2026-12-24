@@ -239,7 +239,7 @@ export function GlobalOverview({
         className="col-span-12 lg:col-span-3"
         accentIndex={5}
         title="Regional score map"
-        subtitle="Positions are regional centres on a world map; bubble size reflects the number of markets in scope. Hover for full name and average score; click a bubble to open By Region."
+        subtitle="Countries coloured by DMMM reporting region (2026 scope). Hover for market labels and averages; click a country in scope to open By Region."
         bodyClassName="min-h-[280px] h-72 md:h-80"
       >
         <RegionalMapPanel onRegionClick={onGoToRegion} />
