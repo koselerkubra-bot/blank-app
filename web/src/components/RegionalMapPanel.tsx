@@ -8,7 +8,7 @@ import {
   legendEntries,
 } from "../lib/countryRegionMap";
 
-const GEO_URL = "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json";
+import worldTopo from "../data/countries-110m.json";
 
 const NEUTRAL = "#e8ecf0";
 interface Tip {
@@ -59,7 +59,7 @@ export function RegionalMapPanel({ onRegionClick }: Props) {
         className="h-full min-h-[240px] w-full"
         style={{ width: "100%", height: "100%" }}
       >
-        <Geographies geography={GEO_URL}>
+        <Geographies geography={worldTopo as unknown as string}>
           {({ geographies }) =>
             geographies.map((geo) => {
               const iso = isoAlpha3FromGeoId(geo.id);
