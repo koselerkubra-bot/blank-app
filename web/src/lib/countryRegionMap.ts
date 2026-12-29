@@ -1,6 +1,5 @@
 import iso31661 from "iso-3166-1";
-import { avg, marketLabel, markets, marketsForRegion, round1 } from "./data";
-import { REPORTING_REGION_INDIA } from "./reportingRegions";
+import { avg, marketLabel, markets, round1 } from "./data";
 import { REGION_COLORS } from "./theme";
 import type { Market } from "./types";
 
@@ -133,7 +132,6 @@ function mapRegionKeyForMarket(m: Market): MapRegionKey {
     case "Australia & Japan":
       return "aus_japan";
     case "AMEA":
-      if (m.market === "India") return "india";
       if (
         m.area === "Russia & Kazakhstan" ||
         m.market === "Russia" ||
@@ -174,22 +172,20 @@ function buildCountryMaps() {
   const reportingKeys = [
     "Europe",
     "AMEA",
-    REPORTING_REGION_INDIA,
     "LATAM",
     "Brazil",
     "North America",
     "Australia & Japan",
   ];
   for (const r of reportingKeys) {
-    const slice = marketsForRegion(r);
+    const slice = markets.filter((m) => m.region === r);
     if (slice.length) regionalAvgs.set(r, round1(avg(slice.map((x) => x.score2026Exact)) ?? 0));
   }
 
   const isoToMeta = new Map<string, CountryMapMeta>();
   for (const [iso, mktList] of isoToMarkets) {
     const mapRegion = isoToRegion.get(iso)!;
-    const dmmmRegion =
-      mapRegion === "india" ? REPORTING_REGION_INDIA : MAP_REGION_TO_DMMM_REGION[mapRegion];
+    const dmmmRegion = MAP_REGION_TO_DMMM_REGION[mapRegion];
     isoToMeta.set(iso, {
       mapRegion,
       dmmmRegion,

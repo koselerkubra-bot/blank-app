@@ -27,10 +27,16 @@ export function KpiTiles() {
     }
   }
   // Compare geographic regions only (India is one market inside AMEA; excluding India-as-slice avoids a misleading “top region”).
-  const regional = geographicRegions().map((r) => ({
-    r,
-    a: round1(avg(marketsForGeographicRegion(r).map((m) => m.score2026Exact)) ?? 0),
-  }));
+  const regional = geographicRegions()
+    .map((r) => {
+      const slice = marketsForGeographicRegion(r);
+      return {
+        r,
+        n: slice.length,
+        a: round1(avg(slice.map((m) => m.score2026Exact)) ?? 0),
+      };
+    })
+    .filter((x) => x.n >= 3);
   regional.sort((a, b) => b.a - a.a);
   const topRegion = regional[0];
 
@@ -69,7 +75,7 @@ export function KpiTiles() {
     {
       label: "Top region",
       value: topRegion?.r ?? "—",
-      delta: topRegion ? `${topRegion.a.toFixed(1)} avg` : "",
+      delta: topRegion ? `${topRegion.a.toFixed(1)} avg · ${topRegion.n} mkts` : "",
       up: null,
       tint: "bg-amber-50 border-amber-100",
     },

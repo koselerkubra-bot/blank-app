@@ -6,13 +6,15 @@ import {
 } from "./reportingRegions";
 import type { CapabilityKey, Dataset, Market } from "./types";
 
-export {
-  isIndiaMarket,
-  reportingRegionForMarket,
-  REPORTING_REGION_INDIA,
-} from "./reportingRegions";
+export { isIndiaMarket, reportingRegionForMarket } from "./reportingRegions";
 
 export const dataset = raw as Dataset;
+
+export const GLOBAL_RANK_OF = dataset.globalRankDenominator ?? 63;
+export const maturityHistory = dataset.maturityHistory ?? [];
+export const maturityHistorySubtitle =
+  dataset.maturityHistorySubtitle ??
+  "Published overall rating — all markets.";
 
 export const markets: Market[] = dataset.markets;
 export const marketCount = markets.length;
@@ -22,7 +24,7 @@ export function marketLabel(m: Market): string {
   return m.market;
 }
 
-/** Reporting regions for comparisons (India separate from AMEA). */
+/** Geographic DMMM regions (AMEA includes India). */
 export function regions(): string[] {
   return reportingRegionsList(markets);
 }
@@ -35,13 +37,16 @@ export function marketsForRegion(region: string): Market[] {
   return marketsInReportingRegion(region, markets);
 }
 
-/** Geographic DMMM regions (India stays in AMEA). Use for cross-region KPIs such as “top region”. */
 export function geographicRegions(): string[] {
-  return [...new Set(markets.map((m) => m.region))].sort();
+  return regions();
 }
 
 export function marketsForGeographicRegion(region: string): Market[] {
-  return markets.filter((m) => m.region === region);
+  return marketsForRegion(region);
+}
+
+export function budgetVisibleForMarket(m: Market): boolean {
+  return m.budgetShownInRegionalViews !== false;
 }
 
 export function avg(values: (number | null | undefined)[]): number | null {

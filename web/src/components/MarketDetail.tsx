@@ -10,7 +10,15 @@ import {
   YAxis,
 } from "recharts";
 import { CAPABILITY_KEYS } from "../lib/capabilities";
-import { avg, capabilityLabels, marketCount, marketLabel, markets, reportingRegionForMarket, round1 } from "../lib/data";
+import {
+  avg,
+  budgetVisibleForMarket,
+  capabilityLabels,
+  marketLabel,
+  markets,
+  reportingRegionForMarket,
+  round1,
+} from "../lib/data";
 import { deltaArrowPrefix, formatSignedDelta } from "../lib/deltaFormat";
 import { TrendDelta } from "./TrendDelta";
 import { marketInsight } from "../lib/insights";
@@ -61,7 +69,7 @@ export function MarketDetail({ market, onClose }: Props) {
             <h2 className="text-xl font-semibold sm:text-2xl">{marketLabel(market)}</h2>
             <p className="mt-1 text-sm text-white/90">
               <span style={{ color: "#fef08a" }}>{reportingRegionForMarket(market)}</span>
-              {market.area ? ` · ${market.area}` : ""} · Rank #{market.globalRank} of {marketCount} (CP)
+              {market.area ? ` · ${market.area}` : ""} · Global rank (of 63): #{market.globalRank}
             </p>
             <div className="mt-3">
               <MarketFlags market={market} size="md" />
@@ -114,12 +122,18 @@ export function MarketDetail({ market, onClose }: Props) {
           </Card>
 
           <Card>
-            <h3 className="text-base font-semibold text-slate-800">Paid media & workforce</h3>
+            <h3 className="text-base font-semibold text-slate-800">
+              {budgetVisibleForMarket(market) ? "Paid media & workforce" : "Workforce & planning"}
+            </h3>
             <p className="mt-1 text-sm text-slate-600">
-              Paid media share of digital is 2026 self-report (percentage only). No budget or currency amounts are shown.
+              {budgetVisibleForMarket(market)
+                ? "Paid media share of digital is 2026 self-report (percentage only). No budget or currency amounts are shown."
+                : "Paid media share is hidden for markets where budget is not shown in regional views."}
             </p>
             <dl className="mt-3 grid grid-cols-2 gap-3 text-sm lg:grid-cols-3">
-              <Metric label="Paid media share of digital 2026" value={pct(market.paidMediaShareDigital2026)} />
+              {budgetVisibleForMarket(market) && (
+                <Metric label="Paid media share of digital 2026" value={pct(market.paidMediaShareDigital2026)} />
+              )}
               <Metric label="Team time (FTE)" value={market.teamTimeFte?.toFixed(1) ?? "—"} />
               <Metric label="Digital marketing MaSE modules completed" value={String(market.maseModules ?? "—")} />
               <Metric label="Campaign planning" value={market.campaignPlanning ?? "—"} />

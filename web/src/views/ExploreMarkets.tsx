@@ -42,8 +42,7 @@ export function ExploreMarkets({ onSelectMarket }: { onSelectMarket: (m: Market)
           help={WIDGET_HELP["explore-search"]!.subtitle}
           className="mt-1 text-sm text-slate-600"
         >
-          Narrow the list by text or region. Global rank sorts the table (#1 = highest 2026 overall among{" "}
-          {marketCount} CP markets).
+          Narrow the list by text or region. Sorted by published global rank (of 63).
         </HelpHover>
         <div className="mt-4 flex flex-wrap gap-4">
           <label className="min-w-[240px] flex-1 text-sm">
@@ -78,8 +77,8 @@ export function ExploreMarkets({ onSelectMarket }: { onSelectMarket: (m: Market)
         className="col-span-12"
         accentIndex={2}
         helpId="explore-table"
-        title="All markets — 2026 results"
-        subtitle={`${filtered.length} markets shown. Programme icons from GDM flagship pack. Click any row for full detail.`}
+        title="All CP markets — 2026 results"
+        subtitle={`${filtered.length} of ${marketCount} CP markets shown. Programme icons from GDM flagship pack. Click a row for detail.`}
         bodyClassName="h-auto"
       >
         <MarketsTable filtered={filtered} onSelectMarket={onSelectMarket} />
@@ -100,7 +99,7 @@ function MarketsTable({
       <table className="w-full text-left text-sm">
         <thead className="sticky top-0 z-10 bg-slate-50 text-xs text-slate-600 shadow-sm">
           <tr>
-            <th className="px-3 py-3">Rank</th>
+            <th className="px-3 py-3">Global rank (of 63)</th>
             <th className="px-3 py-3">Market</th>
             <th className="px-3 py-3">Region / Area</th>
             <th className="px-3 py-3">2026</th>

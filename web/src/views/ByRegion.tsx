@@ -24,7 +24,7 @@ import {
   avg,
   capabilityLabels,
   marketLabel,
-  marketCount,
+  GLOBAL_RANK_OF,
   markets,
   marketsForRegion,
   regions,
@@ -201,13 +201,13 @@ export function ByRegion({
         accentIndex={3}
         helpId="rank-vs-score"
         title="Rank vs score"
-        subtitle="Global rank (lower is better) vs 2026 overall. Click a point for detail."
+        subtitle={`Global rank (of ${GLOBAL_RANK_OF}); lower is better vs 2026 overall. Click a point for detail.`}
         bodyClassName="h-72"
       >
         <ResponsiveContainer width="100%" height="100%">
           <ScatterChart margin={{ bottom: 8 }}>
             <CartesianGrid strokeDasharray="3 3" />
-            <XAxis type="number" dataKey="x" reversed domain={[1, marketCount]} tick={{ fontSize: 10 }} />
+            <XAxis type="number" dataKey="x" reversed domain={[1, GLOBAL_RANK_OF]} tick={{ fontSize: 10 }} />
             <YAxis type="number" dataKey="y" domain={[0, 4]} tick={{ fontSize: 10 }} />
             <ZAxis type="number" dataKey="z" range={[60, 160]} />
             <Tooltip

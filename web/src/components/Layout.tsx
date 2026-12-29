@@ -35,7 +35,9 @@ export function Layout({ view, onView, children }: Props) {
             />
             <div>
               <h1 className="text-xl font-semibold tracking-tight md:text-2xl">DMMM 2026</h1>
-              <p className="text-sm text-slate-200/90">Executive dashboard · Global Digital Marketing</p>
+              <p className="text-sm text-slate-200/90">
+                Crop Protection (45 markets) · Executive dashboard · Global Digital Marketing
+              </p>
             </div>
           </div>
           <nav className="flex flex-wrap gap-1 rounded-xl bg-white/10 p-1 backdrop-blur-sm ring-1 ring-white/10">

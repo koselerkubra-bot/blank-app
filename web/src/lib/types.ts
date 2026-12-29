@@ -38,6 +38,7 @@ export interface Market {
   score2026: number | null;
   changeVs2025: number | null;
   globalRank: number;
+  budgetShownInRegionalViews?: boolean;
   target2027Overall: number | null;
   capabilities2026: Record<CapabilityKey, number | null>;
   capabilities2025: Record<CapabilityKey, number | null>;
@@ -53,9 +54,18 @@ export interface Market {
   notes: string | null;
 }
 
+export interface MaturityHistoryPoint {
+  year: string;
+  overall: number;
+  marketsCompleted?: number | null;
+}
+
 export interface Dataset {
-  generatedFrom: string;
+  scope?: string;
   marketCount: number;
+  globalRankDenominator?: number;
+  maturityHistory?: MaturityHistoryPoint[];
+  maturityHistorySubtitle?: string;
   markets: Market[];
   reference: Record<string, unknown>[];
   capabilityLabels: Record<CapabilityKey, string>;

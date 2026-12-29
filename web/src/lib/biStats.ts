@@ -1,5 +1,12 @@
 import { CAPABILITY_KEYS } from "./capabilities";
-import { avg, capabilityGlobalAverages, marketLabel, markets, round1 } from "./data";
+import {
+  avg,
+  capabilityGlobalAverages,
+  marketLabel,
+  markets,
+  maturityHistory,
+  round1,
+} from "./data";
 
 export function marketsAboveScore(threshold: number) {
   const above = markets.filter((m) => (m.score2026 ?? 0) >= threshold).length;
@@ -7,6 +14,12 @@ export function marketsAboveScore(threshold: number) {
 }
 
 export function globalMaturityTrend() {
+  if (maturityHistory.length) {
+    return maturityHistory.map((p) => ({
+      year: p.year,
+      overall: p.overall,
+    }));
+  }
   const years = [
     { year: "2024", vals: markets.map((m) => m.score2024) },
     { year: "2025", vals: markets.map((m) => m.score2025) },
@@ -29,7 +42,7 @@ export function capabilityTrendLines() {
 
 export function topMarkets(n: number) {
   return [...markets]
-    .sort((a, b) => (b.score2026 ?? 0) - (a.score2026 ?? 0))
+    .sort((a, b) => a.globalRank - b.globalRank)
     .slice(0, n)
     .map((m) => ({
       name: marketLabel(m),

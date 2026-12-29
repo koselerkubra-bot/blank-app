@@ -1,4 +1,13 @@
-import { avg, capabilityLabels, marketCount, marketLabel, markets, marketsForRegion, round1 } from "./data";
+import {
+  GLOBAL_RANK_OF,
+  avg,
+  capabilityLabels,
+  marketCount,
+  marketLabel,
+  markets,
+  marketsForRegion,
+  round1,
+} from "./data";
 import { deltaArrowPrefix, formatSignedDelta } from "./deltaFormat";
 import type { CapabilityKey, Market } from "./types";
 import { CAPABILITY_KEYS } from "./capabilities";
@@ -33,8 +42,7 @@ export function marketInsight(m: Market): string {
   const label = marketLabel(m);
   const score = m.score2026;
   const rank = m.globalRank;
-  const total = markets.length;
-  let line = `${label}: ${fmt(score)} overall, rank #${rank} of ${total}`;
+  let line = `${label}: ${fmt(score)} overall, global rank (of ${GLOBAL_RANK_OF}) #${rank}`;
   if (m.changeVs2025 != null) {
     line += `; ${deltaArrowPrefix(m.changeVs2025)}${formatSignedDelta(m.changeVs2025)} vs 2025`;
   }

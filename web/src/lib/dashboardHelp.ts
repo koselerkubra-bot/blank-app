@@ -47,8 +47,8 @@ export const KPI_HELP: Record<
   },
   "Top region": {
     label:
-      "Geographic DMMM region (Europe, AMEA, LATAM, etc.) with the highest simple average 2026 overall among its CP markets. India stays inside AMEA for this KPI.",
-    delta: "Regional average score for that geography.",
+      "DMMM region with highest 2026 overall average among regions with at least three CP markets (excludes single-market regions such as Brazil and North America).",
+    delta: "Regional average and market count for the winning region.",
   },
   "Weakest capability": {
     label:
@@ -64,9 +64,9 @@ export const WIDGET_HELP: Record<string, { title: string; subtitle: string }> = 
       "Uses published rounded 2026 overall per market. Donut shows count ≥ 2.0 vs below; percentage is of all CP markets in the dashboard.",
   },
   "global-trend": {
-    title: "How average overall maturity moves year-on-year across the CP universe.",
+    title: "Published overall maturity for all markets (Reference History).",
     subtitle:
-      "Each point is the simple mean of overall scores for markets that have data that year; 2026 uses exact averages where available in the source file.",
+      "Year-on-year points from the consolidated History rows — all markets in scope each year, not a CP-only re-average.",
   },
   "dms-split": {
     title: "How many CP markets completed the DMS programme vs not, and average 2026 score split.",
@@ -84,14 +84,13 @@ export const WIDGET_HELP: Record<string, { title: string; subtitle: string }> = 
       "Radar compares 2025 vs 2026 global simple averages per capability (0–4). Further from centre = stronger on that axis.",
   },
   "regional-map": {
-    title: "World map coloured by DMMM reporting region for CP markets in 2026 scope.",
+    title: "World map coloured by DMMM region for CP markets in 2026 scope.",
     subtitle:
-      "Country fill follows reporting rules (India separate from AMEA on the map legend). Out-of-scope countries are grey. Click an in-scope country to jump to By Region.",
+      "India uses the AMEA region colour. Russia & Kazakhstan may appear as a distinct map shade within AMEA. Out-of-scope countries are grey.",
   },
   "top-markets": {
-    title: "Highest-ranked CP markets by 2026 overall (global rank #1 = best in this CP set).",
-    subtitle:
-      "Horizontal bars show rounded 2026 overall. Rank is recomputed among CP-only rows after Seeds are excluded from this dashboard.",
+    title: "Highest-ranked CP markets by published global rank (of 63).",
+    subtitle: "Horizontal bars show rounded 2026 overall; rank comes from the Markets sheet (all 63 markets).",
   },
   "cap-ranking": {
     title: "Which capabilities lead or lag on average across all CP markets in 2026.",
@@ -99,14 +98,13 @@ export const WIDGET_HELP: Record<string, { title: string; subtitle: string }> = 
       "Sorted global simple average per capability; bar length = average 2026 score on that capability (0–4).",
   },
   "regional-comparison": {
-    title: "Compare regional slices on 2026 overall average (CP only).",
-    subtitle:
-      "India is a separate bar from AMEA (per GDM handover). AMEA bar excludes India. Each bar is a simple average of CP markets in that reporting bucket.",
+    title: "Compare DMMM regions on 2026 overall average (CP only).",
+    subtitle: "AMEA includes India (18 CP markets). Each bar is a simple average of CP markets in that region.",
   },
   "paid-media-share": {
     title: "Self-reported paid media as a share of digital spend by region (%).",
     subtitle:
-      "2026 market self-entry where provided. No budget, currency, or A&P totals — percentage only.",
+      "Regions where budget is shown in regional views; LATAM is excluded when budget is hidden. No currency or A&P totals.",
   },
   "top-improvers": {
     title: "Markets with the largest positive same-market change vs published 2025.",
@@ -121,7 +119,7 @@ export const WIDGET_HELP: Record<string, { title: string; subtitle: string }> = 
   "region-area-filter": {
     title: "Control which markets feed every chart on this page.",
     subtitle:
-      "Region uses geographic/reporting rules (India available as its own region where applicable). Area narrows within region (e.g. West, ASIA).",
+      "Region is geographic DMMM (AMEA includes India). Area narrows within region (e.g. ASIA, India, AME).",
   },
   "slice-cap-bars": {
     title: "Year-on-year capability movement for the filtered slice.",
@@ -135,7 +133,7 @@ export const WIDGET_HELP: Record<string, { title: string; subtitle: string }> = 
   "rank-vs-score": {
     title: "Relationship between global rank and 2026 overall within the slice.",
     subtitle:
-      "X = global rank (1 is best among CP markets). Y = 2026 overall. Click a point to open market detail.",
+      "X = global rank (of 63; 1 is best). Y = 2026 overall. Click a point to open market detail.",
   },
   "slice-ranking": {
     title: "Markets in the slice ordered by 2026 overall score.",
@@ -154,6 +152,6 @@ export const WIDGET_HELP: Record<string, { title: string; subtitle: string }> = 
   "explore-search": {
     title: "Narrow the CP market list before opening the full table.",
     subtitle:
-      "Search matches country, region, or area text. Region filter uses reporting regions (India separate from AMEA). Rank #1 is the highest 2026 overall among CP markets.",
+      "Search matches country, region, or area text. Table sorted by published global rank (of 63).",
   },
 };

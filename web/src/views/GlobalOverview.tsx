@@ -34,6 +34,7 @@ import {
   marketCount,
   markets,
   marketsForRegion,
+  maturityHistorySubtitle,
   regions,
   round1,
 } from "../lib/data";
@@ -100,6 +101,7 @@ export function GlobalOverview({
   const topImprovers = [...withChange].sort((a, b) => b.changeVs2025 - a.changeVs2025).slice(0, 6);
 
   const paidMediaByRegion = regions()
+    .filter((region) => region !== "LATAM")
     .map((region) => ({
       region: region.slice(0, 8),
       pct: round1((avg(marketsForRegion(region).map((m) => m.paidMediaShareDigital2026)) ?? 0) * 100),
@@ -149,7 +151,7 @@ export function GlobalOverview({
         accentIndex={1}
         helpId="global-trend"
         title="Global maturity trend"
-        subtitle="Average overall score across markets with data for each year (exact 2026 average where shown)."
+        subtitle={maturityHistorySubtitle}
         bodyClassName="h-56 md:h-64"
       >
         <ResponsiveContainer width="100%" height="100%">
@@ -162,7 +164,7 @@ export function GlobalOverview({
             </defs>
             <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
             <XAxis dataKey="year" tick={{ fontSize: 11 }} />
-            <YAxis domain={[1.2, 2.4]} tick={{ fontSize: 11 }} />
+            <YAxis domain={[1.2, 2.3]} tick={{ fontSize: 11 }} />
             <Tooltip />
             <Area type="monotone" dataKey="overall" name="Overall" stroke="#2563eb" fill="url(#gTrend)" strokeWidth={2} />
           </AreaChart>
@@ -258,7 +260,7 @@ export function GlobalOverview({
         accentIndex={6}
         helpId="top-markets"
         title="Top markets by 2026 overall"
-        subtitle="Highest global ranks in the consolidated 2026 results. Click a bar to open market detail."
+        subtitle="Published global rank (of 63) for top CP markets. Click a bar to open market detail."
         bodyClassName="h-80"
       >
         <ResponsiveContainer width="100%" height="100%">
@@ -321,7 +323,7 @@ export function GlobalOverview({
         accent="#2563eb"
         helpId="regional-comparison"
         title="Regional comparison"
-        subtitle="2026 overall simple average by reporting region (CP only; India separate from AMEA)."
+        subtitle="2026 overall simple average by DMMM region (CP only; AMEA includes India)."
         bodyClassName="h-64 md:h-72"
       >
         <ResponsiveContainer width="100%" height="100%">
@@ -356,7 +358,7 @@ export function GlobalOverview({
         accent="#d97706"
         helpId="paid-media-share"
         title="Paid media share of digital"
-        subtitle="2026 self-reported % by region where available. No currency or budget amounts."
+        subtitle="2026 self-reported % by region where budget is shown in regional views (LATAM excluded). No currency amounts."
         bodyClassName="h-64 md:h-72"
       >
         <ResponsiveContainer width="100%" height="100%">
