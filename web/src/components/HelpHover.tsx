@@ -27,7 +27,7 @@ export function HelpHover({ children, help, as: Tag = "span", className = "", st
   const layout = displayClass(Tag);
   return (
     <Tag
-      className={`group/help relative ${layout} max-w-full cursor-help underline decoration-slate-300 decoration-dotted underline-offset-2 ${className}`}
+      className={`group/help relative ${layout} max-w-full underline decoration-slate-300 decoration-dotted underline-offset-2 ${className}`}
       style={style}
       tabIndex={0}
       aria-describedby={undefined}

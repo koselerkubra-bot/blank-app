@@ -22,18 +22,18 @@ import {
 import { BiWidget } from "../components/BiWidget";
 import { KpiTiles } from "../components/KpiTiles";
 import { ProgrammeIcon } from "../components/MarketFlags";
-import { TrendDelta } from "../components/TrendDelta";
 import { RegionalMapPanel } from "../components/RegionalMapPanel";
 import { CAPABILITY_KEYS } from "../lib/capabilities";
-import { capabilityTrendLines, globalMaturityTrend, marketsAboveScore, topMarkets } from "../lib/biStats";
+import { CapabilityYoYPanel } from "../components/CapabilityYoYPanel";
+import { globalMaturityTrend, marketsAboveScore, topMarkets } from "../lib/biStats";
 import {
   avg,
   capabilityGlobalAverages,
   capabilityLabels,
-  marketLabel,
   marketCount,
   markets,
   marketsForRegion,
+  contextAllMarkets2026,
   maturityHistorySubtitle,
   regions,
   round1,
@@ -45,13 +45,9 @@ import {
   YEAR_2025,
   regionColor,
 } from "../lib/theme";
-import type { CapabilityKey, Market } from "../lib/types";
+import type { Market } from "../lib/types";
 
-const TREND_LINES = [
-  { key: "dmStrategy" as CapabilityKey, color: "#2563eb", name: "DM Strategy" },
-  { key: "seoAio" as CapabilityKey, color: "#d97706", name: "SEO / AIO" },
-  { key: "influencer" as CapabilityKey, color: "#e11d48", name: "Influencer" },
-];
+import { capabilityMeanHalfUp, sameMarketYoYSet } from "../lib/stats";
 
 export function GlobalOverview({
   onSelectMarket,
@@ -62,13 +58,14 @@ export function GlobalOverview({
 }) {
   const above20 = marketsAboveScore(2.0);
   const trend = globalMaturityTrend();
-  const capTrend = capabilityTrendLines();
+  const ctx63 = contextAllMarkets2026;
   const cap26 = capabilityGlobalAverages(2026);
   const cap25 = capabilityGlobalAverages(2025);
+  const same41 = sameMarketYoYSet(markets);
   const radarData = CAPABILITY_KEYS.map((k) => ({
     cap: capabilityLabels[k].slice(0, 12),
-    v2026: cap26[k] != null ? round1(cap26[k]!) : 0,
-    v2025: cap25[k] != null ? round1(cap25[k]!) : 0,
+    v2026: capabilityMeanHalfUp(same41, 2026, k) ?? 0,
+    v2025: capabilityMeanHalfUp(same41, 2025, k) ?? 0,
   }));
 
   const capRank = CAPABILITY_KEYS.map((k) => ({
@@ -97,8 +94,6 @@ export function GlobalOverview({
   });
 
   const topMkts = topMarkets(8);
-  const withChange = markets.filter((m) => m.changeVs2025 != null) as (Market & { changeVs2025: number })[];
-  const topImprovers = [...withChange].sort((a, b) => b.changeVs2025 - a.changeVs2025).slice(0, 6);
 
   const paidMediaByRegion = regions()
     .filter((region) => region !== "LATAM")
@@ -110,7 +105,25 @@ export function GlobalOverview({
 
   return (
     <div className="grid grid-cols-12 gap-4 lg:gap-5">
+      {ctx63 && (
+        <p className="col-span-12 rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700">
+          <span className="font-semibold text-slate-900">All markets context:</span>{" "}
+          {ctx63.dmmsCompleted2026} DMMMs completed in 2026 ({ctx63.cpCount} CP, {ctx63.seedsCount} Seeds), published
+          overall <strong>{ctx63.overall2026.toFixed(1)}</strong> — not mixed into CP-only KPI tiles above.
+        </p>
+      )}
       <KpiTiles />
+
+      <BiWidget
+        className="col-span-12"
+        accent="#2563eb"
+        helpId="cap-spotlight"
+        title="Capability averages — 2025 vs 2026 (same-market)"
+        subtitle="Primary comparison uses CP markets with published 2025; third bar is all 45 CP markets in 2026 only."
+        bodyClassName="h-auto"
+      >
+        <CapabilityYoYPanel />
+      </BiWidget>
 
       <BiWidget
         className="col-span-12 lg:col-span-4"
@@ -195,41 +208,11 @@ export function GlobalOverview({
       </BiWidget>
 
       <BiWidget
-        className="col-span-12 lg:col-span-5"
-        accentIndex={3}
-        helpId="cap-spotlight"
-        title="Capability spotlight — 2025 vs 2026"
-        subtitle="Global simple averages for DM Strategy, SEO / AIO, and Influencer (three lowest / highest movers for executives)."
-        bodyClassName="h-72 md:h-80"
-      >
-        <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={capTrend}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-            <XAxis dataKey="year" />
-            <YAxis domain={[1, 3.2]} tick={{ fontSize: 10 }} />
-            <Tooltip />
-            <Legend wrapperStyle={{ fontSize: 10 }} />
-            {TREND_LINES.map((s) => (
-              <Line
-                key={s.key}
-                type="monotone"
-                dataKey={s.key}
-                name={s.name}
-                stroke={s.color}
-                strokeWidth={2}
-                dot={{ r: 4 }}
-              />
-            ))}
-          </LineChart>
-        </ResponsiveContainer>
-      </BiWidget>
-
-      <BiWidget
         className="col-span-12 lg:col-span-4"
         accentIndex={4}
         helpId="cap-radar"
         title="Nine capabilities — global radar"
-        subtitle="2025 vs 2026 global averages on the nine DMMM capabilities (simple average per capability)."
+        subtitle={`Same ${same41.length} CP markets with 2025; exact-mean then rounded once per capability.`}
         bodyClassName="h-72 md:h-80"
       >
         <ResponsiveContainer width="100%" height="100%">
@@ -373,18 +356,7 @@ export function GlobalOverview({
       </BiWidget>
 
       <BiWidget
-        className="col-span-12 lg:col-span-6"
-        accent="#e11d48"
-        helpId="top-improvers"
-        title="Top increases vs 2025"
-        subtitle="Same-market change (rounded 2026 minus published 2025)."
-        bodyClassName="h-auto min-h-0"
-      >
-        <MoverTable rows={topImprovers} onSelectMarket={onSelectMarket} />
-      </BiWidget>
-
-      <BiWidget
-        className="col-span-12 lg:col-span-6"
+        className="col-span-12"
         accent="#0891b2"
         helpId="programme-compare"
         title="Programme comparison (DMS & LevelUp)"
@@ -432,43 +404,5 @@ function ProgrammeGrid() {
         </div>
       ))}
     </div>
-  );
-}
-
-function MoverTable({
-  rows,
-  onSelectMarket,
-}: {
-  rows: Market[];
-  onSelectMarket: (m: Market) => void;
-}) {
-  return (
-    <table className="w-full text-sm">
-      <thead>
-        <tr className="text-left text-xs text-slate-500">
-          <th className="pb-2">Market</th>
-          <th className="pb-2">2026</th>
-          <th className="pb-2">Δ</th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((m) => {
-          const ch = m.changeVs2025 ?? 0;
-          return (
-            <tr
-              key={m.id}
-              className="cursor-pointer border-t border-slate-100 hover:bg-slate-50"
-              onClick={() => onSelectMarket(m)}
-            >
-              <td className="py-2 font-medium">{marketLabel(m)}</td>
-              <td className="py-2">{m.score2026?.toFixed(1)}</td>
-              <td className="py-2">
-                <TrendDelta value={ch} />
-              </td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
   );
 }

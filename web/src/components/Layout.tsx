@@ -5,9 +5,16 @@ import { SYNGENTA_GREEN, SYNGENTA_NAVY } from "../lib/theme";
 import { PageIntro } from "./PageIntro";
 
 const tabs: { id: ViewId; label: string }[] = [
-  { id: "global", label: "Overview (Global)" },
-  { id: "region", label: "By Region" },
-  { id: "explore", label: "Explore Markets" },
+  { id: "global", label: "Overview" },
+  { id: "region", label: "Regions" },
+  { id: "movers", label: "Movers" },
+  { id: "explore", label: "Explore" },
+  { id: "capabilities", label: "Capabilities" },
+  { id: "programmes", label: "Programmes" },
+  { id: "globalMetrics", label: "Global Metrics" },
+  { id: "generalQuestions", label: "GQ" },
+  { id: "questionLevel", label: "Questions" },
+  { id: "dataNotes", label: "Data notes" },
 ];
 
 interface Props {
@@ -20,7 +27,7 @@ export function Layout({ view, onView, children }: Props) {
   return (
     <div className="min-h-screen text-slate-900" style={{ backgroundColor: "#eef2f6" }}>
       <div className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-center text-xs font-semibold uppercase tracking-wide text-amber-950 md:px-8">
-        Internal use only — GDM
+        GDM team only · INTERNAL USE ONLY
       </div>
       <header
         className="border-b border-slate-200 text-white shadow-sm"
@@ -40,7 +47,7 @@ export function Layout({ view, onView, children }: Props) {
               </p>
             </div>
           </div>
-          <nav className="flex flex-wrap gap-1 rounded-xl bg-white/10 p-1 backdrop-blur-sm ring-1 ring-white/10">
+          <nav className="flex max-w-full flex-wrap gap-1 overflow-x-auto rounded-xl bg-white/10 p-1 backdrop-blur-sm ring-1 ring-white/10 print:hidden">
             {tabs.map((t) => (
               <button
                 key={t.id}

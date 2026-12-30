@@ -8,13 +8,23 @@ import type { CapabilityKey, Dataset, Market } from "./types";
 
 export { isIndiaMarket, reportingRegionForMarket } from "./reportingRegions";
 
-export const dataset = raw as Dataset;
+export const dataset = raw as unknown as Dataset;
 
 export const GLOBAL_RANK_OF = dataset.globalRankDenominator ?? 63;
 export const maturityHistory = dataset.maturityHistory ?? [];
 export const maturityHistorySubtitle =
   dataset.maturityHistorySubtitle ??
   "Published overall rating — all markets.";
+export const contextAllMarkets2026 = dataset.contextAllMarkets2026 ?? null;
+export const questionScores = dataset.questionScores ?? [];
+export const questionBank = dataset.questionBank ?? [];
+export const globalMetricsRows = dataset.globalMetricsRows ?? [];
+export const lighthouseMarkets = dataset.lighthouseMarkets ?? [];
+export const dataIssues = dataset.dataIssues ?? [];
+export const reconciliation = dataset.reconciliation ?? [];
+export const gqTools = dataset.gqTools ?? [];
+export const gqGrowerChannels = dataset.gqGrowerChannels ?? [];
+export const methodNotes = dataset.methodNotes ?? [];
 
 export const markets: Market[] = dataset.markets;
 export const marketCount = markets.length;

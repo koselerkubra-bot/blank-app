@@ -7,15 +7,24 @@ import {
   geographicRegions,
   marketsForGeographicRegion,
   round1,
+  globalKpis,
 } from "../lib/data";
-import { globalKpis } from "../lib/data";
+import {
+  changeCountVs2025,
+  groupMeanHalfUp,
+  sameMarketOverallYoY,
+  sameMarketYoYSet,
+} from "../lib/stats";
 import { DELTA_DOWN, DELTA_NEUTRAL, DELTA_UP } from "../lib/theme";
 import { KPI_HELP } from "../lib/dashboardHelp";
 import { HelpHover } from "./HelpHover";
 
 export function KpiTiles() {
   const k = globalKpis();
-  const improved = markets.filter((m) => (m.changeVs2025 ?? 0) > 0).length;
+  const same = sameMarketYoYSet(markets);
+  const counts = changeCountVs2025(same);
+  const cpOverall = groupMeanHalfUp(markets.map((m) => m.score2026Exact));
+  const sameYoy = sameMarketOverallYoY(markets);
   const cap26 = capabilityGlobalAverages(2026);
   let weakestKey = CAPABILITY_KEYS[0];
   let weakestVal = Infinity;
@@ -50,25 +59,25 @@ export function KpiTiles() {
     },
     {
       label: "Global overall",
-      value: k.overall?.toFixed(1) ?? "—",
-      delta: "2026 average",
+      value: cpOverall?.toFixed(1) ?? "—",
+      delta: `all ${k.marketCount} CP`,
       up: null,
       tint: "bg-sky-50 border-sky-100",
     },
     {
       label: "Same-market YoY",
       value:
-        k.sameMarketYoy != null
-          ? `${k.sameMarketYoy >= 0 ? "+" : ""}${k.sameMarketYoy.toFixed(1)}`
+        sameYoy != null
+          ? `${sameYoy >= 0 ? "+" : ""}${sameYoy.toFixed(1)}`
           : "—",
-      delta: `${k.sameMarketCount} markets`,
-      up: k.sameMarketYoy != null ? k.sameMarketYoy >= 0 : null,
+      delta: `${same.length} markets · 1.8→2.2`,
+      up: sameYoy != null ? sameYoy >= 0 : null,
       tint: "bg-violet-50 border-violet-100",
     },
     {
       label: "Improved vs 2025",
-      value: String(improved),
-      delta: "same-market basis",
+      value: String(counts.improved),
+      delta: `${counts.down} down · same ${same.length}`,
       up: true,
       tint: "bg-emerald-50 border-emerald-100",
     },

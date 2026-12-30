@@ -3,8 +3,15 @@ import { Layout } from "./components/Layout";
 import { MarketDetail } from "./components/MarketDetail";
 import type { Market, ViewId } from "./lib/types";
 import { ByRegion } from "./views/ByRegion";
+import { CapabilitiesView } from "./views/CapabilitiesView";
+import { DataNotesView } from "./views/DataNotesView";
 import { ExploreMarkets } from "./views/ExploreMarkets";
+import { GeneralQuestionsView } from "./views/GeneralQuestionsView";
+import { GlobalMetricsView } from "./views/GlobalMetricsView";
 import { GlobalOverview } from "./views/GlobalOverview";
+import { MoversView } from "./views/MoversView";
+import { ProgrammesView } from "./views/ProgrammesView";
+import { QuestionLevelView } from "./views/QuestionLevelView";
 
 export default function App() {
   const [view, setView] = useState<ViewId>("global");
@@ -28,7 +35,14 @@ export default function App() {
           onInitialRegionConsumed={() => setRegionFocus(null)}
         />
       )}
+      {view === "movers" && <MoversView onSelectMarket={setSelected} />}
       {view === "explore" && <ExploreMarkets onSelectMarket={setSelected} />}
+      {view === "capabilities" && <CapabilitiesView onSelectMarket={setSelected} />}
+      {view === "programmes" && <ProgrammesView onSelectMarket={setSelected} />}
+      {view === "globalMetrics" && <GlobalMetricsView />}
+      {view === "generalQuestions" && <GeneralQuestionsView />}
+      {view === "questionLevel" && <QuestionLevelView />}
+      {view === "dataNotes" && <DataNotesView />}
       {selected && <MarketDetail market={selected} onClose={() => setSelected(null)} />}
     </Layout>
   );

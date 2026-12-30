@@ -6,6 +6,8 @@ import { marketCount, marketLabel, markets, regions, reportingRegionForMarket } 
 import { WIDGET_HELP } from "../lib/dashboardHelp";
 import { HelpHover } from "../components/HelpHover";
 import { TrendDelta } from "../components/TrendDelta";
+import { NewMarketBadge, ProvisionalStar } from "../components/MarketBadges";
+import { marketChangeRounded } from "../lib/stats";
 import { marketInsight } from "../lib/insights";
 import type { Market } from "../lib/types";
 
@@ -117,14 +119,28 @@ function MarketsTable({
                 title={marketInsight(m)}
               >
                 <td className="px-3 py-3 text-slate-500">{m.globalRank}</td>
-                <td className="px-3 py-3 font-medium">{marketLabel(m)}</td>
+                <td className="px-3 py-3 font-medium">
+                  {marketLabel(m)}
+                  <ProvisionalStar market={m} />
+                  <NewMarketBadge market={m} />
+                </td>
                 <td className="px-3 py-3 text-slate-600">
                   {reportingRegionForMarket(m)}
                   {m.area && reportingRegionForMarket(m) !== m.area ? ` · ${m.area}` : ""}
                 </td>
                 <td className="px-3 py-3">{m.score2026?.toFixed(1) ?? "—"}</td>
                 <td className="px-3 py-3">
-                  <TrendDelta value={m.changeVs2025} />
+                  {marketChangeRounded(m) === "new" ? (
+                    <span className="text-xs font-semibold uppercase text-violet-700">new</span>
+                  ) : (
+                    <TrendDelta
+                      value={
+                        typeof marketChangeRounded(m) === "number"
+                          ? (marketChangeRounded(m) as number)
+                          : m.changeVs2025
+                      }
+                    />
+                  )}
                 </td>
                 <td className="px-3 py-3">
                   <MarketFlags market={m} size="md" />

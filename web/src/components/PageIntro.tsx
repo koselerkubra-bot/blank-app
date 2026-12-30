@@ -3,30 +3,63 @@ import { PAGE_INTRO_HELP } from "../lib/dashboardHelp";
 import type { ViewId } from "../lib/types";
 import { HelpHover } from "./HelpHover";
 
-const COPY: Record<ViewId, { title: string; body: string }> = {
+const COPY: Partial<Record<ViewId, { title: string; body: string }>> = {
   global: {
     title: "Global overview",
-    body: `This page summarises all ${marketCount} CP markets in the 2026 DMMM results. Use the charts to compare regions, programmes, and capabilities. Hover any bar or point for an auto-generated insight; click a market name in the tables to open its detail drawer.`,
+    body: `Year-end CP KPIs for ${marketCount} markets; capability comparisons use same-market rules with a separate all-CP 2026 view.`,
   },
   region: {
-    title: "Regional deep dive",
-    body: `Choose a region and optionally an area to filter the ${marketCount}-market CP dataset. Compare capability averages year-on-year, scan market rankings, and use the heatmap to spot outliers within your slice.`,
+    title: "Regions & areas",
+    body: `Filter by DMMM region and area; capability YoY and budget views recalculate the same-market set for that slice.`,
+  },
+  movers: {
+    title: "Movers & rankings",
+    body: "Highest/lowest and top increases/decreases with region filters; decreases show negative change only.",
   },
   explore: {
     title: "Explore markets",
-    body: `Search and sort the full CP market list (${marketCount} countries). Click a row to open the detail drawer with capability scores, Global Metrics, paid media share of digital (where reported), MaSE, tools, and programme flags.`,
+    body: `Search all ${marketCount} CP markets; provisional scores and new-in-2026 badges; rank of 63.`,
+  },
+  capabilities: {
+    title: "Capabilities",
+    body: "Global capability averages and score bands for LevelUp targeting.",
+  },
+  programmes: {
+    title: "Groups & programmes",
+    body: "Lighthouse trajectory and Entrepreneurs Club markets.",
+  },
+  globalMetrics: {
+    title: "Global Metrics",
+    body: "Regional averages from authoritative Global Metrics questionnaire scores.",
+  },
+  generalQuestions: {
+    title: "How markets work",
+    body: "MaSE and omnichannel comparisons from Markets columns; GQ tools and channels.",
+  },
+  questionLevel: {
+    title: "Question-level (GDM)",
+    body: "Self-ratings, scores used, and comments per questionnaire row.",
+  },
+  dataNotes: {
+    title: "Data notes",
+    body: "Methodology, reconciliation, and per-market decision notes.",
   },
 };
 
+const DEFAULT_INTRO = {
+  title: "DMMM 2026 CP dashboard",
+  body: "Crop Protection markets only · published scores from Dashboard Data.",
+};
+
 export function PageIntro({ view }: { view: ViewId }) {
-  const { title, body } = COPY[view];
-  const help = PAGE_INTRO_HELP[view];
+  const { title, body } = COPY[view] ?? DEFAULT_INTRO;
+  const help = PAGE_INTRO_HELP[view as keyof typeof PAGE_INTRO_HELP];
   return (
-    <section className="mb-6 rounded-2xl border border-slate-200/60 bg-white px-5 py-5 shadow-md shadow-slate-200/50 md:px-7 md:py-6">
-      <HelpHover as="h1" help={help.title} className="text-2xl font-semibold tracking-tight text-slate-900 md:text-3xl">
+    <section className="mb-6 rounded-2xl border border-slate-200/60 bg-white px-5 py-5 shadow-md shadow-slate-200/50 md:px-7 md:py-6 print:shadow-none">
+      <HelpHover as="h1" help={help?.title ?? body} className="text-2xl font-semibold tracking-tight text-slate-900 md:text-3xl">
         {title}
       </HelpHover>
-      <HelpHover as="p" help={help.body} className="mt-2 max-w-4xl text-sm leading-relaxed text-slate-600 md:text-base">
+      <HelpHover as="p" help={help?.body ?? body} className="mt-2 max-w-4xl text-sm leading-relaxed text-slate-600 md:text-base">
         {body}
       </HelpHover>
     </section>

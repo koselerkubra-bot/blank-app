@@ -4,7 +4,6 @@ import {
   BarChart,
   CartesianGrid,
   Cell,
-  Legend,
   PolarAngleAxis,
   PolarGrid,
   Radar,
@@ -18,6 +17,7 @@ import {
   ZAxis,
 } from "recharts";
 import { BiWidget } from "../components/BiWidget";
+import { CapabilityYoYPanel } from "../components/CapabilityYoYPanel";
 import { CAPABILITY_KEYS } from "../lib/capabilities";
 import {
   areasForRegion,
@@ -33,7 +33,7 @@ import {
 } from "../lib/data";
 import { TrendDelta } from "../components/TrendDelta";
 import { heatmapCellInsight, marketInsight } from "../lib/insights";
-import { CAPABILITY_COLORS, YEAR_2025, YEAR_2026, regionColor } from "../lib/theme";
+import { CAPABILITY_COLORS, YEAR_2025, regionColor } from "../lib/theme";
 import type { CapabilityKey, Market } from "../lib/types";
 
 export function ByRegion({
@@ -65,13 +65,6 @@ export function ByRegion({
   const sliceAvg = round1(avg(slice.map((m) => m.score2026Exact)) ?? 0);
   const globalAvg = round1(avg(markets.map((m) => m.score2026Exact)) ?? 0);
   const accent = regionColor(region);
-
-  const capCompare = CAPABILITY_KEYS.map((k) => ({
-    key: k,
-    name: capabilityLabels[k].replace("Influencer Mkt & Partnership", "Infl.").slice(0, 16),
-    y2025: round1(avg(slice.map((m) => m.capabilities2025[k])) ?? 0),
-    y2026: round1(avg(slice.map((m) => m.capabilities2026[k])) ?? 0),
-  }));
 
   const radarData = CAPABILITY_KEYS.map((k) => ({
     capability: capabilityLabels[k].slice(0, 12),
@@ -162,19 +155,9 @@ export function ByRegion({
         helpId="slice-cap-bars"
         title="Capability averages — 2025 vs 2026"
         subtitle="Simple average per capability in the selected slice."
-        bodyClassName="h-72 md:h-80"
+        bodyClassName="h-auto"
       >
-        <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={capCompare} margin={{ bottom: 56 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-            <XAxis dataKey="name" tick={{ fontSize: 9 }} interval={0} angle={-35} textAnchor="end" height={64} />
-            <YAxis domain={[0, 4]} tick={{ fontSize: 11 }} />
-            <Tooltip />
-            <Legend wrapperStyle={{ fontSize: 11 }} />
-            <Bar dataKey="y2025" name="2025" fill={YEAR_2025} radius={[3, 3, 0, 0]} />
-            <Bar dataKey="y2026" name="2026" fill={YEAR_2026} radius={[3, 3, 0, 0]} />
-          </BarChart>
-        </ResponsiveContainer>
+        <CapabilityYoYPanel slice={slice} subtitlePrefix={`${region}${area ? ` · ${area}` : ""}`} />
       </BiWidget>
 
       <BiWidget

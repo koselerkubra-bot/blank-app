@@ -25,6 +25,8 @@ import { marketInsight } from "../lib/insights";
 import { CAPABILITY_COLORS, SYNGENTA_NAVY, YEAR_2025, regionColor } from "../lib/theme";
 import type { CapabilityKey, Market } from "../lib/types";
 import { MarketFlags } from "./MarketFlags";
+import { NewMarketBadge, ProvisionalStar } from "./MarketBadges";
+import { marketChangeRounded } from "../lib/stats";
 import { Card } from "./KpiCards";
 
 interface Props {
@@ -66,7 +68,11 @@ export function MarketDetail({ market, onClose }: Props) {
         >
           <div>
             <p className="text-xs uppercase tracking-wide text-white/80">Market detail</p>
-            <h2 className="text-xl font-semibold sm:text-2xl">{marketLabel(market)}</h2>
+            <h2 className="text-xl font-semibold sm:text-2xl">
+              {marketLabel(market)}
+              <ProvisionalStar market={market} />
+              <NewMarketBadge market={market} />
+            </h2>
             <p className="mt-1 text-sm text-white/90">
               <span style={{ color: "#fef08a" }}>{reportingRegionForMarket(market)}</span>
               {market.area ? ` · ${market.area}` : ""} · Global rank (of 63): #{market.globalRank}
@@ -85,18 +91,27 @@ export function MarketDetail({ market, onClose }: Props) {
         </header>
 
         <div className="flex-1 space-y-5 overflow-y-auto px-5 py-5 sm:px-7">
+          {market.decisionDataNote && (
+            <Card className="border-l-4 border-amber-400 bg-amber-50/40">
+              <h3 className="text-sm font-semibold text-amber-950">Decision / data note</h3>
+              <p className="mt-2 text-sm text-amber-950">{market.decisionDataNote}</p>
+            </Card>
+          )}
+
           <Card className="border-l-4" style={{ borderLeftColor: regionColor(reportingRegionForMarket(market)) }}>
             <h3 className="text-sm font-semibold text-slate-800">Insight summary</h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-700">{marketInsight(market)}</p>
             <p className="mt-2 text-xs text-slate-500">
               Global average overall: {globalAvg.toFixed(1)}. This market: {market.score2026?.toFixed(1) ?? "n/a"}.
-              {market.changeVs2025 != null && (
+              {marketChangeRounded(market) === "new" ? (
+                <> Year-on-year: <span className="font-semibold">new in 2026</span> (no 2025 score).</>
+              ) : market.changeVs2025 != null ? (
                 <>
                   {" "}
                   Year-on-year: <TrendDelta value={market.changeVs2025} className="inline font-semibold" /> vs
                   published 2025.
                 </>
-              )}
+              ) : null}
             </p>
           </Card>
 
@@ -140,28 +155,12 @@ export function MarketDetail({ market, onClose }: Props) {
             </dl>
           </Card>
 
-          {(market.agencies || market.toolsUsed || market.topGrowerChannels) && (
+          {market.campaignPlanning != null && (
             <Card>
-              <h3 className="text-base font-semibold text-slate-800">Agencies, tools & channels</h3>
-              <p className="mt-1 text-sm text-slate-600">From General Questions in the market workbook.</p>
-              <dl className="mt-3 space-y-3 text-sm">
-                {market.agencies && (
-                  <TextRow label="Agencies" value={market.agencies} />
-                )}
-                {market.toolsUsed && (
-                  <TextRow label="Tools used" value={market.toolsUsed} />
-                )}
-                {market.topGrowerChannels && (
-                  <TextRow label="Top grower channels" value={market.topGrowerChannels} />
-                )}
-              </dl>
-            </Card>
-          )}
-
-          {market.notes && (
-            <Card>
-              <h3 className="text-base font-semibold text-slate-800">Notes</h3>
-              <p className="mt-2 whitespace-pre-wrap text-sm text-slate-700">{market.notes}</p>
+              <h3 className="text-base font-semibold text-slate-800">Campaign planning</h3>
+              <p className="mt-2 text-sm text-slate-700">
+                {market.campaignPlanning || "No answer"}
+              </p>
             </Card>
           )}
         </div>
@@ -180,15 +179,6 @@ function Metric({ label, value }: { label: string; value: string }) {
     <div className="rounded-lg border border-slate-100 p-3">
       <dt className="text-xs text-slate-500">{label}</dt>
       <dd className="mt-1 font-semibold text-slate-900">{value}</dd>
-    </div>
-  );
-}
-
-function TextRow({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <dt className="font-medium text-slate-700">{label}</dt>
-      <dd className="mt-1 text-slate-600">{value}</dd>
     </div>
   );
 }
